@@ -1,0 +1,140 @@
+// Reprend les styles du admin-dashboard
+.dashboard-page {
+  padding: 2rem 1.25rem 3rem;
+  min-height: calc(100vh - 64px);
+}
+
+.dash-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+
+.page-title {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: 1.75rem; font-weight: 800;
+  color: var(--text-primary); margin: 0;
+  mat-icon { font-size: 2rem; color: var(--primary); }
+}
+
+.subtitle { color: var(--text-secondary); margin-top: .25rem; }
+
+.loading-center {
+  display: flex; align-items: center;
+  justify-content: center; min-height: 50vh;
+}
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.25rem; margin-bottom: 1.5rem;
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  padding: 1.25rem; display: flex; align-items: center; gap: 1rem;
+  transition: var(--transition);
+  &:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+}
+
+.kpi-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  mat-icon { font-size: 1.6rem; }
+}
+
+.kpi-body { flex: 1; }
+.kpi-value { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.kpi-label { font-size: .78rem; color: var(--text-secondary); font-weight: 500; }
+
+.alert-banner {
+  display: flex; align-items: center; gap: .75rem;
+  padding: 1rem 1.25rem;
+  background: #fff3e0; border: 1px solid #ffcc02;
+  border-radius: var(--radius-md); margin-bottom: 1.5rem;
+  color: #e65100; font-size: .9rem;
+  mat-icon { color: #ff9800; }
+}
+
+.chart-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  padding: 1.25rem;
+}
+
+.chart-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 1rem;
+  h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+  small { font-size: .78rem; color: var(--text-secondary); }
+  .chart-icon { color: var(--primary); opacity: .6; }
+}
+
+.chart-body { height: 220px; }
+
+.section { margin-bottom: 2rem; }
+
+.section-header {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 1rem;
+  h2 {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: 1.1rem; font-weight: 700; margin: 0;
+    mat-icon { color: var(--primary); font-size: 1.25rem; }
+  }
+}
+
+.products-table-wrap {
+  background: var(--surface); border-radius: var(--radius-md);
+  border: 1px solid var(--border); overflow: hidden; overflow-x: auto;
+}
+
+.products-table {
+  width: 100%; background: transparent !important;
+  th { background: var(--surface2) !important;
+       color: var(--text-secondary) !important;
+       font-size: .78rem; font-weight: 600;
+       text-transform: uppercase; }
+  td { border-bottom-color: var(--border) !important; font-size: .875rem; }
+  tr:hover td { background: var(--surface2) !important; }
+}
+
+.product-cell {
+  display: flex; align-items: center; gap: .75rem;
+}
+
+.prod-img {
+  width: 44px; height: 44px; border-radius: 8px;
+  background: var(--bg2); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+  mat-icon { color: var(--border); }
+}
+
+.prod-name { font-weight: 600; font-size: .9rem; }
+.prod-cats { font-size: .75rem; color: var(--text-secondary); }
+
+.price-main { font-weight: 700; color: var(--primary);
+              &.strike { text-decoration: line-through;
+                         color: var(--text-secondary); } }
+.price-promo { font-weight: 700; color: #f44336;
+               display: block; font-size: .9rem; }
+
+.stock-chip {
+  display: inline-flex; padding: .2rem .6rem;
+  border-radius: 50px; font-size: .8rem; font-weight: 700;
+
+  &.ok       { background: #e8f5e9; color: #2e7d32; }
+  &.low      { background: #fff3e0; color: #e65100; }
+  &.critical { background: #fce4ec; color: #c62828; }
+}
+
+.mini-badge {
+  padding: .2rem .6rem; border-radius: 50px;
+  font-size: .7rem; font-weight: 600;
+  &.active   { background: #e8f5e9; color: #2e7d32; }
+  &.inactive { background: #fce4ec; color: #c62828; }
+}

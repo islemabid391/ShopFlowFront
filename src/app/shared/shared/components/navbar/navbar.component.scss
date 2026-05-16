@@ -1,0 +1,228 @@
+@use '@angular/material' as mat;
+
+$primary-palette: mat.define-palette(mat.$indigo-palette, 600, 300, 900);
+$accent-palette:  mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$warn-palette:    mat.define-palette(mat.$red-palette);
+
+$shopflow-light: mat.define-light-theme((
+  color: (primary: $primary-palette, accent: $accent-palette, warn: $warn-palette),
+  typography: mat.define-typography-config($font-family: "'Inter', sans-serif"),
+  density: 0,
+));
+
+$shopflow-dark: mat.define-dark-theme((
+  color: (primary: $primary-palette, accent: $accent-palette, warn: $warn-palette),
+  typography: mat.define-typography-config($font-family: "'Inter', sans-serif"),
+  density: 0,
+));
+
+@include mat.all-component-themes($shopflow-light);
+
+.dark-theme {
+  @include mat.all-component-colors($shopflow-dark);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+// ── Light variables ────────────────────────────────────────
+:root {
+  --primary:        #3949ab;
+  --primary-light:  #6f74dd;
+  --primary-dark:   #00227b;
+  --accent:         #f50057;
+  --bg:             #f5f6fa;
+  --bg2:            #eef0f8;
+  --surface:        #ffffff;
+  --surface2:       #f8f9ff;
+  --text-primary:   #1a1a2e;
+  --text-secondary: #64748b;
+  --border:         #e2e8f0;
+  --shadow-sm:      0 1px 4px rgba(0,0,0,.06);
+  --shadow-md:      0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:      0 8px 32px rgba(0,0,0,.12);
+  --radius-sm:      8px;
+  --radius-md:      12px;
+  --radius-lg:      20px;
+  --transition:     all .2s ease;
+  --navbar-bg:      #ffffff;
+  --navbar-shadow:  0 1px 8px rgba(0,0,0,.08);
+}
+
+// ── Dark variables ─────────────────────────────────────────
+.dark-theme {
+  --bg:             #0f1117;
+  --bg2:            #1a1d27;
+  --surface:        #1e2130;
+  --surface2:       #252840;
+  --text-primary:   #e8eaf6;
+  --text-secondary: #9fa8da;
+  --border:         #2d3154;
+  --shadow-sm:      0 1px 4px rgba(0,0,0,.3);
+  --shadow-md:      0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:      0 8px 32px rgba(0,0,0,.5);
+  --navbar-bg:      #1e2130;
+  --navbar-shadow:  0 1px 8px rgba(0,0,0,.4);
+}
+
+// ── Reset ──────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+// ── Layout ─────────────────────────────────────────────────
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+// ── Cards ──────────────────────────────────────────────────
+.mat-mdc-card {
+  background: var(--surface) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+// ── Forms ──────────────────────────────────────────────────
+.mat-mdc-form-field { width: 100%; }
+
+.dark-theme {
+  .mat-mdc-text-field-wrapper { background: var(--surface2) !important; }
+  .mat-mdc-form-field-focus-overlay { background: transparent !important; }
+}
+
+// ── Buttons ────────────────────────────────────────────────
+.mat-mdc-raised-button.mat-primary {
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+}
+
+// ── Menus dark ─────────────────────────────────────────────
+.dark-theme {
+  .mat-mdc-menu-panel {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+  }
+  .mat-mdc-menu-item {
+    color: var(--text-primary) !important;
+    &:hover { background: var(--surface2) !important; }
+  }
+}
+
+// ── Snackbar ───────────────────────────────────────────────
+.error-snackbar {
+  --mdc-snackbar-container-color: #d32f2f;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+// ── Badges statut ──────────────────────────────────────────
+.badge {
+  display: inline-block;
+  padding: .25rem .75rem;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  &.badge-pending    { background: #fff3cd; color: #856404; }
+  &.badge-paid       { background: #d1ecf1; color: #0c5460; }
+  &.badge-processing { background: #cce5ff; color: #004085; }
+  &.badge-shipped    { background: #d4edda; color: #155724; }
+  &.badge-delivered  { background: #d4edda; color: #155724; }
+  &.badge-cancelled  { background: #f8d7da; color: #721c24; }
+  &.badge-refunded   { background: #e2e3e5; color: #383d41; }
+}
+
+.dark-theme .badge {
+  &.badge-pending    { background: #3d3000; color: #ffc107; }
+  &.badge-paid       { background: #003344; color: #4dd0e1; }
+  &.badge-processing { background: #00234d; color: #64b5f6; }
+  &.badge-shipped,
+  &.badge-delivered  { background: #003300; color: #81c784; }
+  &.badge-cancelled  { background: #3d0000; color: #ef9a9a; }
+}
+
+// ── Products grid ──────────────────────────────────────────
+.products-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+  }
+  @media (max-width: 360px) { grid-template-columns: 1fr; }
+}
+
+// ── Animations ─────────────────────────────────────────────
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp .35s ease forwards; }
+
+// ── Skeleton ───────────────────────────────────────────────
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg2) 25%,
+    var(--border) 50%,
+    var(--bg2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+
+
+// 1. On stabilise le conteneur des actions
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative; 
+}
+
+// 2. On force le menu Material à ne pas flotter n'importe où
+// Le ::ng-deep est nécessaire car le menu est rendu dans un overlay en dehors du composant
+::ng-deep .profile-dropdown-panel {
+  margin-top: 4px !important;
+  min-width: 220px !important; 
+  
+  // Style optionnel pour que ça ressemble à votre image
+  .mat-mdc-menu-content {
+    padding: 0 !important;
+  }
+}
+
+// 3. Style pour le nom et l'email dans le menu (si vous voulez l'ajouter plus tard)
+.user-btn {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  
+  .user-name {
+    margin: 0 4px;
+  }
+}

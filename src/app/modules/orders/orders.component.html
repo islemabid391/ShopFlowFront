@@ -1,0 +1,158 @@
+<div class="orders-page container">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        <mat-icon>receipt_long</mat-icon>
+        {{ auth.isAdmin() ? 'Toutes les commandes' :
+           auth.isSeller() ? 'Commandes reçues' : 'Mes commandes' }}
+      </h1>
+      <p class="subtitle">
+        {{ orders.length }} commande{{ orders.length > 1 ? 's' : '' }}
+      </p>
+    </div>
+    <a mat-button routerLink="/products" class="shop-link"
+       *ngIf="auth.isCustomer()">
+      <mat-icon>add</mat-icon> Nouvelle commande
+    </a>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <div class="empty-state"
+       *ngIf="!loading && orders.length === 0">
+    <mat-icon>receipt_long</mat-icon>
+    <h3>Aucune commande</h3>
+    <p>Aucune commande pour le moment</p>
+    <a mat-raised-button color="primary" routerLink="/products"
+       *ngIf="auth.isCustomer()">
+      <mat-icon>explore</mat-icon> Découvrir les produits
+    </a>
+  </div>
+
+  <div class="orders-list"
+       *ngIf="!loading && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+
+      <div class="order-header">
+        <div class="order-meta">
+          <code class="order-num">{{ order.numeroCommande }}</code>
+          <span class="order-date">
+            {{ order.dateCommande | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+          <span class="customer-name"
+                *ngIf="auth.isAdmin() || auth.isSeller()">
+            <mat-icon>person</mat-icon>{{ order.customerNom }}
+          </span>
+        </div>
+        <div class="order-actions">
+          <span class="status-badge"
+                [ngClass]="'status-' + order.statut.toLowerCase()">
+            <mat-icon>{{ statusIcon(order.statut) }}</mat-icon>
+            {{ statusLabel(order.statut) }}
+          </span>
+
+          <!-- Customer : annuler -->
+          <button mat-stroked-button color="warn"
+                  *ngIf="canCancel(order)"
+                  (click)="cancel(order.id)"
+                  [disabled]="cancellingId === order.id"
+                  class="cancel-btn">
+            <mat-spinner diameter="16"
+                         *ngIf="cancellingId === order.id">
+            </mat-spinner>
+            <mat-icon *ngIf="cancellingId !== order.id">cancel</mat-icon>
+            Annuler
+          </button>
+
+          <!-- Admin/Seller : changer statut -->
+          <mat-select *ngIf="canUpdateStatus() && order.statut !== 'CANCELLED'"
+                      [(ngModel)]="order.statut"
+                      (ngModelChange)="updateStatus(order.id, $event)"
+                      class="status-select">
+            <mat-option value="PENDING">En attente</mat-option>
+            <mat-option value="PAID">Payée</mat-option>
+            <mat-option value="PROCESSING">En traitement</mat-option>
+            <mat-option value="SHIPPED">Expédiée</mat-option>
+            <mat-option value="DELIVERED">Livrée</mat-option>
+            <mat-option value="CANCELLED">Annulée</mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <!-- Progress bar (Customer seulement) -->
+      <div class="order-progress"
+           *ngIf="auth.isCustomer() &&
+                  order.statut !== 'CANCELLED' &&
+                  order.statut !== 'REFUNDED'">
+        <div class="progress-steps">
+          <div class="step"
+               [class.done]="isStepDone(order.statut, 'PENDING')">
+            <div class="step-dot">
+              <mat-icon>shopping_cart</mat-icon>
+            </div>
+            <span>Commandé</span>
+          </div>
+          <div class="step-line"
+               [class.done]="isStepDone(order.statut, 'PAID')">
+          </div>
+          <div class="step"
+               [class.done]="isStepDone(order.statut, 'PAID')">
+            <div class="step-dot"><mat-icon>payment</mat-icon></div>
+            <span>Payé</span>
+          </div>
+          <div class="step-line"
+               [class.done]="isStepDone(order.statut, 'PROCESSING')">
+          </div>
+          <div class="step"
+               [class.done]="isStepDone(order.statut, 'PROCESSING')">
+            <div class="step-dot"><mat-icon>inventory</mat-icon></div>
+            <span>Préparé</span>
+          </div>
+          <div class="step-line"
+               [class.done]="isStepDone(order.statut, 'SHIPPED')">
+          </div>
+          <div class="step"
+               [class.done]="isStepDone(order.statut, 'SHIPPED')">
+            <div class="step-dot">
+              <mat-icon>local_shipping</mat-icon>
+            </div>
+            <span>Expédié</span>
+          </div>
+          <div class="step-line"
+               [class.done]="isStepDone(order.statut, 'DELIVERED')">
+          </div>
+          <div class="step"
+               [class.done]="isStepDone(order.statut, 'DELIVERED')">
+            <div class="step-dot"><mat-icon>done_all</mat-icon></div>
+            <span>Livré</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="order-items">
+        <div class="order-item" *ngFor="let line of order.lignes">
+          <span class="item-name">{{ line.productNom }}</span>
+          <span class="item-qty">× {{ line.quantite }}</span>
+          <span class="item-price">
+            {{ (line.prixUnitaire * line.quantite) | number:'1.0-0' }} TND
+          </span>
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <div class="address-info" *ngIf="order.adresseLivraison">
+          <mat-icon>location_on</mat-icon>
+          <span>{{ order.adresseLivraison }}</span>
+        </div>
+        <div class="order-total">
+          <span>Total TTC :</span>
+          <strong>{{ order.totalTTC | number:'1.0-0' }} TND</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

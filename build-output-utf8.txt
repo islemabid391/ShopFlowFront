@@ -1,0 +1,653 @@
+﻿node.exe : - Generating browser application bundles (phase: setup)...
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (- Generating br...hase: setup)... 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    [webpack.cache.PackFileCacheStrategy] No pack exists at C:\workspace_angula
+r\ShopFlow-Frontend\.angular\cache\16.2.16\angular-webpack\d910fde7079014f37057
+6846d0913c0e8c2aacdf.pack: Error: ENOENT: no such file or directory, stat 'C:\w
+orkspace_angular\ShopFlow-Frontend\.angular\cache\16.2.16\angular-webpack\d910f
+de7079014f370576846d0913c0e8c2aacdf\index.pack'
+<t> [webpack.cache.PackFileCacheStrategy] restore cache container: 
+1946.2314000000001 ms
+    [IdleFileCachePlugin] Initial cache was generated and cache will be 
+persisted in 5s.
+Ô£ö Browser application bundle generation complete.
+    [webpack.cache.PackFileCacheStrategy] Pack got invalid because of write 
+to: ResolverCachePlugin|normal|default|dependencyType=|esm|path=|C:\workspace_a
+ngular\ShopFlow-Frontend|request=|C:\workspace_angular\ShopFlow-Frontend\src\st
+yles.scss?ngGlobalStyle
+asset main.849d5470ac9fdd7c.js 539 KiB {792} [cached] [immutable] (name: main)
+asset 370.28a88981653ba431.js 104 KiB {370} [cached] [immutable] (name: modules-home-home-component) (id hint: default)
+asset styles.e4e9afe27c0e1d06.css 78.2 KiB {869} [cached] [immutable] (name: styles)
+asset polyfills.0a8422e6f1821648.js 33 KiB {461} [cached] [immutable] (name: polyfills)
+asset 348.7d260247e67bd030.js 25.5 KiB {348} [cached] [immutable] (name: modules-auth-login-login-component) (id hint: default)
+asset 189.ffab3f1e61b6b7bc.js 21.2 KiB {189} [cached] [immutable] (name: modules-home-home-component)
+asset 3rdpartylicenses.txt 14.8 KiB [cached]
+asset 184.c4b6df0bb944c433.js 12.2 KiB {184} [cached] [immutable] (name: modules-auth-register-register-component)
+asset 453.66513ea9612d9b80.js 4.16 KiB {453} [cached] [immutable] (name: modules-auth-login-login-component)
+asset runtime.762af9c53c1151b7.js 2.91 KiB {121} [cached] [immutable] (name: runtime)
+asset 943.0117be3659e6f876.js 439 bytes {943} [cached] [immutable] (name: modules-products-product-detail-product-detail-component)
+asset 717.76ab02d43bd857a7.js 432 bytes {717} [cached] [immutable] (name: modules-products-product-list-product-list-component)
+asset 582.00803573075ff47d.js 419 bytes {582} [cached] [immutable] (name: modules-profile-profile-component)
+asset 442.7da449495f45084a.js 416 bytes {442} [cached] [immutable] (name: modules-orders-orders-component)
++ 3 assets
+Entrypoint main = runtime.762af9c53c1151b7.js main.849d5470ac9fdd7c.js
+Entrypoint polyfills = runtime.762af9c53c1151b7.js polyfills.0a8422e6f1821648.js
+Entrypoint styles = runtime.762af9c53c1151b7.js styles.e4e9afe27c0e1d06.css
+chunk {121} (runtime: runtime) runtime.762af9c53c1151b7.js (runtime) 7.59 KiB [entry] [rendered]
+  runtime modules 7.59 KiB 13 modules
+chunk {184} (runtime: runtime) 184.c4b6df0bb944c433.js (modules-auth-register-register-component) 142 KiB [rendered]
+  ./src/app/modules/auth/register/register.component.ts + 4 modules [1184] 142 KiB {184} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/auth.service.ts: Module ./src/app/core/services/auth.service.ts is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subject.js: Module ./node_modules/rxjs/dist/esm/internal/Subject.js is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/of.js: Module ./node_modules/rxjs/dist/esm/internal/observable/of.js is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/isObservable.js: Module ./node_modules/rxjs/dist/esm/internal/util/isObservable.js is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/animations/fesm2022/animations.mjs: Module ./node_modules/@angular/animations/fesm2022/animations.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/a11y.mjs: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/bidi.mjs: Module ./node_modules/@angular/cdk/fesm2022/bidi.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/portal.mjs: Module ./node_modules/@angular/cdk/fesm2022/portal.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/forms/fesm2022/forms.mjs: Module ./node_modules/@angular/forms/fesm2022/forms.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) modules-home-home-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/button.mjs: Module ./node_modules/@angular/material/fesm2022/button.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/card.mjs: Module ./node_modules/@angular/material/fesm2022/card.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) modules-auth-login-login-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/form-field.mjs: Module ./node_modules/@angular/material/fesm2022/form-field.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/icon.mjs: Module ./node_modules/@angular/material/fesm2022/icon.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/input.mjs: Module ./node_modules/@angular/material/fesm2022/input.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/progress-spinner.mjs: Module ./node_modules/@angular/material/fesm2022/progress-spinner.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) modules-auth-login-login-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/router/fesm2022/router.mjs: Module ./node_modules/@angular/router/fesm2022/router.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-register-register-component, module is in chunk(s) )
+    import() ./modules/auth/register/register.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 13:23-75
+chunk {189} (runtime: runtime) 189.ffab3f1e61b6b7bc.js (modules-home-home-component) 166 KiB [rendered]
+  ./src/app/modules/home/home.component.ts + 3 modules [1189] 166 KiB {189} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/auth.service.ts: Module ./src/app/core/services/auth.service.ts is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/cart.service.ts: Module ./src/app/core/services/cart.service.ts is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subject.js: Module ./node_modules/rxjs/dist/esm/internal/Subject.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/merge.js: Module ./node_modules/rxjs/dist/esm/internal/observable/merge.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/startWith.js: Module ./node_modules/rxjs/dist/esm/internal/operators/startWith.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/switchMap.js: Module ./node_modules/rxjs/dist/esm/internal/operators/switchMap.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/take.js: Module ./node_modules/rxjs/dist/esm/internal/operators/take.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js: Module ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/a11y.mjs: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/bidi.mjs: Module ./node_modules/@angular/cdk/fesm2022/bidi.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/keycodes.mjs: Module ./node_modules/@angular/cdk/fesm2022/keycodes.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/http.mjs: Module ./node_modules/@angular/common/fesm2022/http.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/forms/fesm2022/forms.mjs: Module ./node_modules/@angular/forms/fesm2022/forms.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) modules-home-home-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/button.mjs: Module ./node_modules/@angular/material/fesm2022/button.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/form-field.mjs: Module ./node_modules/@angular/material/fesm2022/form-field.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/icon.mjs: Module ./node_modules/@angular/material/fesm2022/icon.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/router/fesm2022/router.mjs: Module ./node_modules/@angular/router/fesm2022/router.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    import() ./modules/home/home.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 7:23-62
+chunk {305} (runtime: runtime) 305.bf1fa2b25ef97610.js (modules-dashboard-admin-admin-component) 687 bytes [rendered]
+  ./src/app/modules/dashboard/admin/admin.component.ts [8305] 687 bytes {305} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-dashboard-admin-admin-component, module is in chunk(s) main)
+    import() ./modules/dashboard/admin/admin.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 42:23-74
+chunk {348} (runtime: runtime) 348.7d260247e67bd030.js (modules-auth-login-login-component) (id hint: default) 75.3 KiB [rendered] split chunk (cache group: default)
+  ./node_modules/@angular/material/fesm2022/card.mjs [5596] 22.4 KiB {348} [built] [code generated]
+    [only some exports used: MatCard, MatCardModule]
+    Statement (VariableDeclaration) with side effects in source code at 12:0-75
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    [inactive] harmony side effect evaluation @angular/material/card [5453] ./src/app/modules/auth/login/login.component.ts 5:0-55
+    [inactive] harmony side effect evaluation @angular/material/card [5453] ./src/app/modules/auth/login/login.component.ts 16:0-45
+    harmony import specifier @angular/material/card [5453] ./src/app/modules/auth/login/login.component.ts 167:227-240
+    harmony import specifier @angular/material/card [5453] ./src/app/modules/auth/login/login.component.ts 167:242-252
+    [inactive] harmony side effect evaluation @angular/material/card [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 5:0-55
+    [inactive] harmony side effect evaluation @angular/material/card [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 18:0-45
+    harmony import specifier @angular/material/card [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:227-240
+    harmony import specifier @angular/material/card [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:242-252
+  ./node_modules/@angular/material/fesm2022/input.mjs + 1 modules [9631] 35.9 KiB {348} [built] [code generated]
+    [only some exports used: MatInput, MatInputModule]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subject.js: Module ./node_modules/rxjs/dist/esm/internal/Subject.js is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/empty.js: Module ./node_modules/rxjs/dist/esm/internal/observable/empty.js is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/platform.mjs: Module ./node_modules/@angular/cdk/fesm2022/platform.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/forms/fesm2022/forms.mjs: Module ./node_modules/@angular/forms/fesm2022/forms.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) modules-home-home-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/form-field.mjs: Module ./node_modules/@angular/material/fesm2022/form-field.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    [inactive] harmony side effect evaluation @angular/material/input [5453] ./src/app/modules/auth/login/login.component.ts 9:0-57
+    [inactive] harmony side effect evaluation @angular/material/input [5453] ./src/app/modules/auth/login/login.component.ts 20:0-46
+    harmony import specifier @angular/material/input [5453] ./src/app/modules/auth/login/login.component.ts 167:407-421
+    harmony import specifier @angular/material/input [5453] ./src/app/modules/auth/login/login.component.ts 167:423-434
+    [inactive] harmony side effect evaluation @angular/material/input [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 7:0-57
+    [inactive] harmony side effect evaluation @angular/material/input [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 20:0-46
+    harmony import specifier @angular/material/input [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:345-359
+    harmony import specifier @angular/material/input [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:361-372
+  ./node_modules/@angular/material/fesm2022/progress-spinner.mjs [9183] 17 KiB {348} [built] [code generated]
+    [only some exports used: MatProgressSpinner, MatProgressSpinnerModule]
+    Statement (VariableDeclaration) with side effects in source code at 32:0-35:3
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    [inactive] harmony side effect evaluation @angular/material/progress-spinner [5453] ./src/app/modules/auth/login/login.component.ts 10:0-78
+    [inactive] harmony side effect evaluation @angular/material/progress-spinner [5453] ./src/app/modules/auth/login/login.component.ts 21:0-57
+    harmony import specifier @angular/material/progress-spinner [5453] ./src/app/modules/auth/login/login.component.ts 167:436-460
+    harmony import specifier @angular/material/progress-spinner [5453] ./src/app/modules/auth/login/login.component.ts 167:462-483
+    [inactive] harmony side effect evaluation @angular/material/progress-spinner [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 10:0-78
+    [inactive] harmony side effect evaluation @angular/material/progress-spinner [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 23:0-57
+    harmony import specifier @angular/material/progress-spinner [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:450-474
+    harmony import specifier @angular/material/progress-spinner [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:476-497
+chunk {370} (runtime: runtime) 370.28a88981653ba431.js (modules-home-home-component) (id hint: default) 372 KiB [rendered] split chunk (cache group: default)
+  ./node_modules/@angular/forms/fesm2022/forms.mjs [9417] 259 KiB {370} [built] [code generated]
+    [only some exports used: DefaultValueAccessor, FormBuilder, FormControlName, FormGroupDirective, NG_VALUE_ACCESSOR, NgControl, NgControlStatus, NgControlStatusGroup, NgForm, ReactiveFormsModule, Validators, ╔ÁNgNoValidate]
+    Statement (ExpressionStatement) with side effects in source code at 79:13-81:5
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/forkJoin.js: Module ./node_modules/rxjs/dist/esm/internal/observable/forkJoin.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/from.js: Module ./node_modules/rxjs/dist/esm/internal/observable/from.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/map.js: Module ./node_modules/rxjs/dist/esm/internal/operators/map.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    [inactive] harmony side effect evaluation @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 4:0-78
+    [inactive] harmony side effect evaluation @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 15:0-37
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 65:23-34
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 71:21-40
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 71:42-58
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 72:24-43
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 72:45-65
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:75-94
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:96-112
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:114-137
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:139-157
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:159-182
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:184-205
+    harmony import specifier @angular/forms [5453] ./src/app/modules/auth/login/login.component.ts 167:207-225
+    + 31 reasons
+  ./node_modules/@angular/material/fesm2022/form-field.mjs + 3 modules [882] 112 KiB {370} [built] [code generated]
+    [only some exports used: MAT_FORM_FIELD, MatError, MatFormField, MatFormFieldControl, MatFormFieldModule, MatLabel, MatPrefix, MatSuffix]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Observable.js: Module ./node_modules/rxjs/dist/esm/internal/Observable.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subject.js: Module ./node_modules/rxjs/dist/esm/internal/Subject.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subscription.js: Module ./node_modules/rxjs/dist/esm/internal/Subscription.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/merge.js: Module ./node_modules/rxjs/dist/esm/internal/observable/merge.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/filter.js: Module ./node_modules/rxjs/dist/esm/internal/operators/filter.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/share.js: Module ./node_modules/rxjs/dist/esm/internal/operators/share.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js: Module ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/scheduler/dateTimestampProvider.js: Module ./node_modules/rxjs/dist/esm/internal/scheduler/dateTimestampProvider.js is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/animations/fesm2022/animations.mjs: Module ./node_modules/@angular/animations/fesm2022/animations.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/bidi.mjs: Module ./node_modules/@angular/cdk/fesm2022/bidi.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/observers.mjs: Module ./node_modules/@angular/cdk/fesm2022/observers.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/platform.mjs: Module ./node_modules/@angular/cdk/fesm2022/platform.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-home-home-component, module is in chunk(s) )
+    [inactive] harmony side effect evaluation @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 8:0-66
+    [inactive] harmony side effect evaluation @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 19:0-51
+    harmony import specifier @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 167:330-348
+    harmony import specifier @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 167:350-365
+    harmony import specifier @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 167:367-378
+    harmony import specifier @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 167:380-391
+    harmony import specifier @angular/material/form-field [5453] ./src/app/modules/auth/login/login.component.ts 167:393-405
+    [inactive] harmony side effect evaluation @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 6:0-66
+    [inactive] harmony side effect evaluation @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 19:0-51
+    harmony import specifier @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:254-272
+    harmony import specifier @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:274-289
+    harmony import specifier @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:291-302
+    harmony import specifier @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:304-315
+    harmony import specifier @angular/material/form-field [1184] ./src/app/modules/auth/register/register.component.ts + 4 modules ./src/app/modules/auth/register/register.component.ts 320:317-329
+    + 11 reasons
+chunk {442} (runtime: runtime) 442.7da449495f45084a.js (modules-orders-orders-component) 696 bytes [rendered]
+  ./src/app/modules/orders/orders.component.ts [3442] 696 bytes {442} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-orders-orders-component, module is in chunk(s) main)
+    import() ./modules/orders/orders.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 29:23-66
+chunk {453} (runtime: runtime) 453.66513ea9612d9b80.js (modules-auth-login-login-component) 8.57 KiB [rendered]
+  ./src/app/modules/auth/login/login.component.ts [5453] 8.57 KiB {453} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/auth.service.ts: Module ./src/app/core/services/auth.service.ts is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/forms/fesm2022/forms.mjs: Module ./node_modules/@angular/forms/fesm2022/forms.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) modules-home-home-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/button.mjs: Module ./node_modules/@angular/material/fesm2022/button.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/card.mjs: Module ./node_modules/@angular/material/fesm2022/card.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) modules-auth-login-login-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/form-field.mjs: Module ./node_modules/@angular/material/fesm2022/form-field.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/icon.mjs: Module ./node_modules/@angular/material/fesm2022/icon.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) main)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/input.mjs: Module ./node_modules/@angular/material/fesm2022/input.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/progress-spinner.mjs: Module ./node_modules/@angular/material/fesm2022/progress-spinner.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) modules-auth-login-login-component)
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/router/fesm2022/router.mjs: Module ./node_modules/@angular/router/fesm2022/router.mjs is not in the same chunk(s) (expected in chunk(s) modules-auth-login-login-component, module is in chunk(s) )
+    import() ./modules/auth/login/login.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 10:23-69
+chunk {461} (runtime: runtime) polyfills.0a8422e6f1821648.js (polyfills) 104 KiB [initial] [rendered]
+  ./node_modules/zone.js/fesm2015/zone.js [6935] 104 KiB {461} [built] [code generated]
+    [no exports used]
+    Statement (ExpressionStatement) with side effects in source code at 8:0-607:93
+    ModuleConcatenation bailout: Module is not an ECMAScript module
+    entry zone.js polyfills
+chunk {582} (runtime: runtime) 582.00803573075ff47d.js (modules-profile-profile-component) 705 bytes [rendered]
+  ./src/app/modules/profile/profile.component.ts [7582] 705 bytes {582} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-profile-profile-component, module is in chunk(s) main)
+    import() ./modules/profile/profile.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 33:23-68
+chunk {717} (runtime: runtime) 717.76ab02d43bd857a7.js (modules-products-product-list-product-list-component) 743 bytes [rendered]
+  ./src/app/modules/products/product-list/product-list.component.ts [717] 743 bytes {717} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-products-product-list-product-list-component, module is in chunk(s) main)
+    import() ./modules/products/product-list/product-list.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 16:23-87
+chunk {792} (runtime: runtime) main.849d5470ac9fdd7c.js (main) 2.92 MiB [initial] [rendered]
+  dependent modules 2.39 MiB [dependent] 80 modules
+  ./src/main.ts + 34 modules [1444] 543 KiB {792} [built] [code generated]
+    [no exports used]
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/auth.service.ts: Module ./src/app/core/services/auth.service.ts is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./src/app/core/services/cart.service.ts: Module ./src/app/core/services/cart.service.ts is referenced from different chunks by these modules: ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Observable.js: Module ./node_modules/rxjs/dist/esm/internal/Observable.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subject.js: Module ./node_modules/rxjs/dist/esm/internal/Subject.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs, ./node_modules/@angular/cdk/fesm2022/text-field.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/input.mjs, ./node_modules/@angular/material/fesm2022/stepper.mjs, ./node_modules/rxjs/dist/esm/internal/ReplaySubject.js
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/Subscription.js: Module ./node_modules/rxjs/dist/esm/internal/Subscription.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/form-field.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/concat.js: Module ./node_modules/rxjs/dist/esm/internal/operators/startWith.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/innerFrom.js: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/merge.js: Module ./node_modules/rxjs/dist/esm/internal/observable/merge.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/observable/of.js: Module ./node_modules/rxjs/dist/esm/internal/observable/of.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/collections.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/OperatorSubscriber.js: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/filter.js: Module ./node_modules/rxjs/dist/esm/internal/operators/filter.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/mapTo.js: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/mergeMap.js: Module ./node_modules/@angular/common/fesm2022/http.mjs is referenced from different chunks by these modules: ./src/app/core/services/category.service.ts, ./src/app/core/services/product.service.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/startWith.js: Module ./node_modules/rxjs/dist/esm/internal/operators/startWith.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/switchMap.js: Module ./node_modules/rxjs/dist/esm/internal/operators/switchMap.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/take.js: Module ./node_modules/rxjs/dist/esm/internal/operators/take.js is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js: Module ./node_modules/rxjs/dist/esm/internal/operators/takeUntil.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/scheduler/AsyncAction.js: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/scheduler/AsyncScheduler.js: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/scheduler/async.js: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/isArrayLike.js: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/isFunction.js: Module ./node_modules/rxjs/dist/esm/internal/Observable.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/isScheduler.js: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/lift.js: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/mapOneOrManyArgs.js: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/rxjs/dist/esm/internal/util/noop.js: Module ./node_modules/rxjs/dist/esm/internal/Observable.js is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/observers/private.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/animations/fesm2022/animations.mjs: Module ./node_modules/@angular/animations/fesm2022/animations.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/stepper.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/a11y.mjs: Module ./node_modules/@angular/cdk/fesm2022/a11y.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/bidi.mjs: Module ./node_modules/@angular/cdk/fesm2022/bidi.mjs is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/stepper.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/coercion.mjs: Module ./node_modules/@angular/cdk/fesm2022/coercion.mjs is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/text-field.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/input.mjs, ./node_modules/@angular/material/fesm2022/progress-spinner.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/keycodes.mjs: Module ./node_modules/@angular/cdk/fesm2022/keycodes.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/chips.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/platform.mjs: Module ./node_modules/@angular/cdk/fesm2022/platform.mjs is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/text-field.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/input.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/cdk/fesm2022/portal.mjs: Module ./node_modules/@angular/cdk/fesm2022/portal.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/stepper.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/common.mjs: Module ./node_modules/@angular/common/fesm2022/common.mjs is referenced from different chunks by these modules: ./node_modules/@angular/forms/fesm2022/forms.mjs, ./node_modules/@angular/material/fesm2022/card.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/progress-spinner.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs, ./node_modules/@angular/material/fesm2022/stepper.mjs, ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/common/fesm2022/http.mjs: Module ./node_modules/@angular/common/fesm2022/http.mjs is referenced from different chunks by these modules: ./src/app/core/services/category.service.ts, ./src/app/core/services/product.service.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is referenced from different chunks by these modules: ./node_modules/@angular/cdk/fesm2022/collections.mjs, ./node_modules/@angular/cdk/fesm2022/observers/private.mjs, ./node_modules/@angular/cdk/fesm2022/stepper.mjs, ./node_modules/@angular/cdk/fesm2022/text-field.mjs, ./node_modules/@angular/forms/fesm2022/forms.mjs, ./node_modules/@angular/material/fesm2022/card.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/input.mjs, ./node_modules/@angular/material/fesm2022/progress-spinner.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs, ./node_modules/@angular/material/fesm2022/stepper.mjs, ./src/app/core/services/category.service.ts, ./src/app/core/services/product.service.ts, ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/cart/cart.component.ts, ./src/app/modules/dashboard/admin/admin.component.ts, ./src/app/modules/dashboard/seller/seller.component.ts, ./src/app/modules/home/home.component.ts, ./src/app/modules/orders/orders.component.ts, ./src/app/modules/products/product-detail/product-detail.component.ts, ./src/app/modules/products/product-list/product-list.component.ts, ./src/app/modules/profile/profile.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/button.mjs: Module ./node_modules/@angular/material/fesm2022/button.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/core.mjs: Module ./node_modules/@angular/material/fesm2022/core.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/card.mjs, ./node_modules/@angular/material/fesm2022/chips.mjs, ./node_modules/@angular/material/fesm2022/form-field.mjs, ./node_modules/@angular/material/fesm2022/input.mjs, ./node_modules/@angular/material/fesm2022/progress-spinner.mjs, ./node_modules/@angular/material/fesm2022/radio.mjs, ./node_modules/@angular/material/fesm2022/stepper.mjs
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/material/fesm2022/icon.mjs: Module ./node_modules/@angular/material/fesm2022/icon.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/stepper.mjs, ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs: Module ./node_modules/@angular/material/fesm2022/icon.mjs is referenced from different chunks by these modules: ./node_modules/@angular/material/fesm2022/stepper.mjs, ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/router/fesm2022/router.mjs: Module ./node_modules/@angular/router/fesm2022/router.mjs is referenced from different chunks by these modules: ./src/app/modules/auth/login/login.component.ts, ./src/app/modules/auth/register/register.component.ts, ./src/app/modules/home/home.component.ts
+    entry C:\workspace_angular\ShopFlow-Frontend\src\main.ts main
+chunk {825} (runtime: runtime) 825.549d903e0fe2a85a.js (modules-dashboard-seller-seller-component) 696 bytes [rendered]
+  ./src/app/modules/dashboard/seller/seller.component.ts [6825] 696 bytes {825} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-dashboard-seller-seller-component, module is in chunk(s) main)
+    import() ./modules/dashboard/seller/seller.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 51:23-76
+chunk {869} (runtime: runtime) styles.e4e9afe27c0e1d06.css (styles) 50 bytes (javascript) 86.9 KiB (css/mini-extract) [initial] [rendered]
+  dependent modules 86.9 KiB [dependent] 2 modules
+  ./src/styles.scss?ngGlobalStyle [7888] 50 bytes {869} [built] [code generated]
+    [no exports used]
+    entry C:\workspace_angular\ShopFlow-Frontend\src\styles.scss?ngGlobalStyle styles
+chunk {904} (runtime: runtime) 904.df52e8ec4d79c9c5.js (modules-cart-cart-component) 678 bytes [rendered]
+  ./src/app/modules/cart/cart.component.ts [6904] 678 bytes {904} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-cart-cart-component, module is in chunk(s) main)
+    import() ./modules/cart/cart.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 25:23-62
+chunk {943} (runtime: runtime) 943.0117be3659e6f876.js (modules-products-product-detail-product-detail-component) 761 bytes [rendered]
+  ./src/app/modules/products/product-detail/product-detail.component.ts [8943] 761 bytes {943} [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with ./node_modules/@angular/core/fesm2022/core.mjs: Module ./node_modules/@angular/core/fesm2022/core.mjs is not in the same chunk(s) (expected in chunk(s) modules-products-product-detail-product-detail-component, module is in chunk(s) main)
+    import() ./modules/products/product-detail/product-detail.component [1444] ./src/main.ts + 34 modules ./src/app/app.routes.ts 19:23-91
+  
+
+LOG from webpack.Compilation
+<t> runtime requirements.modules: 0.077 ms
+<t> runtime requirements.chunks: 0.1313 ms
+<t> runtime requirements.entries: 0.9121 ms
+<t> compute affected modules: 0.0022 ms
+<t> finish modules: 15.6803 ms
+<t> report dependency errors and warnings: 4.7943 ms
+<t> optimize dependencies: 16.2336 ms
+<t> create chunks: 7.9537 ms
+<t> compute affected modules with chunk graph: 0.004 ms
+<t> optimize: 51.1291 ms
+    100 modules hashed, 0 from cache (0.33 variants per module in average)
+<t> module hashing: 15.44 ms
+    100% code generated (100 generated, 0 from cache)
+<t> code generation: 272.5391 ms
+<t> runtime requirements.modules: 0.3154 ms
+<t> runtime requirements.chunks: 0.1033 ms
+<t> runtime requirements.entries: 1.8012 ms
+<t> runtime requirements: 2.2928 ms
+<t> hashing: initialize hash: 0.0052 ms
+<t> hashing: hash warnings: 0.0054 ms
+<t> hashing: hash errors: 0.0026 ms
+<t> hashing: sort chunks: 0.0388 ms
+<t> hashing: hash runtime modules: 2.9783 ms
+<t> hashing: hash chunks: 1.7661 ms
+<t> hashing: hash digest: 0.0207 ms
+<t> hashing: process full hash modules: 0.0008 ms
+<t> hashing: 4.9224 ms
+    100% code generated (13 generated, 0 from cache)
+<t> module assets: 0.1523 ms
+<t> create chunk assets: 5.9415 ms
+<t> process assets: 6375.7111 ms
+
+LOG from webpack.Compiler
+<t> make hook: 6168.804 ms
+<t> finish make hook: 0.074 ms
+<t> finish compilation: 20.4983 ms
+<t> seal compilation: 6753.9114 ms
+<t> afterCompile hook: 0.1869 ms
+
+LOG from webpack.ResolverCachePlugin
+    34% really resolved (842 real resolves with 0 cached but invalid, 1637 cached valid, 0 concurrent)
+
+LOG from webpack.FlagDependencyExportsPlugin
+<t> restore cached provided exports: 1.353 ms
+<t> figure out provided exports: 8.0315 ms
+    97% of exports of modules have been determined (9 no declared exports, 292 not cached, 0 flagged uncacheable, 0 from cache, 0 from mem cache, 5 additional calculations due to dependencies)
+<t> store provided exports into cache: 1.6426 ms
+
+LOG from webpack.InnerGraphPlugin
+<t> infer dependency usage: 19.6767 ms
+
+LOG from webpack.SideEffectsFlagPlugin
+<t> update dependencies: 7.2425 ms
+
+LOG from webpack.FlagDependencyUsagePlugin
+<t> initialize exports usage: 0.3152 ms
+<t> trace exports usage in graph: 8.3275 ms
+
+LOG from webpack.buildChunkGraph
+<t> visitModules: prepare: 2.4739 ms
+<t> visitModules: visiting: 3.849 ms
+<t> visitModules: calculating available modules: 0.1515 ms
+<t> visitModules: merging available modules: 0.0691 ms
+<t> visitModules: check modules for revisit: 0.1256 ms
+<t> visitModules: prepare: 1.1993 ms
+<t> visitModules: visiting: 1.5647 ms
+    415 queue items processed (201 blocks)
+    10 chunk groups connected
+    10 chunk groups processed for merging (10 module sets, 0 forked, 0 + 0 modules forked, 0 + 0 modules merged into fork, 0 resulting modules)
+    10 chunk group info updated (0 already connected chunk groups reconnected)
+<t> visitModules: 6.6585 ms
+<t> connectChunkGroups: 0.2634 ms
+<t> cleanup: 0.0059 ms
+
+LOG from webpack.SplitChunksPlugin
+<t> prepare: 0.0529 ms
+<t> modules: 2.9137 ms
+<t> queue: 0.3853 ms
+<t> maxSize: 0.0518 ms
+
+LOG from webpack.ModuleConcatenationPlugin
+<t> select relevant modules: 0.8562 ms
+<t> sort relevant modules: 0.1902 ms
+<t> find modules to concatenate: 28.7641 ms
+<t> sort concat configurations: 0.0766 ms
+<t> create concatenated modules: 7.6736 ms
++ 3 hidden lines
+
+LOG from build-angular.JavaScriptOptimizerPlugin
+<t> optimize asset: 825.412145b77063e8e6.js: 155.4403 ms
+<t> optimize asset: 305.a665f9d10ea9ff53.js: 159.9342 ms
+<t> optimize asset: 442.338a866efac2576a.js: 163.2306 ms
+<t> optimize asset: 904.ad655c287af3fa22.js: 166.8436 ms
+<t> optimize asset: 582.6bd90376a5c23336.js: 174.2738 ms
+<t> optimize asset: 717.94566a0f9f5b21ea.js: 174.272 ms
+<t> optimize asset: 943.2459ba344f907693.js: 178.1793 ms
+<t> optimize asset: 453.77df78e9dca8aa05.js: 273.4243 ms
+<t> optimize asset: runtime.ce86d99ac7f4ccde.js: 287.7866 ms
+<t> optimize asset: 348.0b63f9fe73cf5194.js: 479.0783 ms
+<t> optimize asset: 184.4b16bec8f2defe37.js: 644.4881 ms
+<t> optimize asset: 189.4d9e58c9f5f65549.js: 699.358 ms
+<t> optimize asset: polyfills.6dee3309dc3a48ef.js: 851.0254 ms
+<t> optimize asset: 370.7df8a8b99a5fc23d.js: 1151.1865 ms
+<t> optimize asset: main.2cea20dcdb59c5d9.js: 5302.7329 ms
+<t> optimize js assets: 5365.5025 ms
+
+LOG from build-angular.CssOptimizerPlugin
+<t> optimize asset: styles.3bd449720e151e31.css: 24.7586 ms
+<t> optimize css assets: 25.2856 ms
+
+LOG from webpack.FileSystemInfo
+    1137 new snapshots created
+    0% root snapshot uncached (0 / 1637)
+    0% children snapshot uncached (0 / 0)
+    0 entries tested
+    File info in cache: 909 timestamps 70 hashes 70 timestamp hash combinations
+    File timestamp snapshot optimization: 21% (22/106) entries shared via 2 shared snapshots (2 times referenced)
+    File timestamp hash combination snapshot optimization: 71% (2694/3768) entries shared via 18 shared snapshots (784 times referenced)
+    Directory info in cache: 0 timestamps 0 hashes 0 timestamp hash combinations
+    Missing items snapshot optimization: 86% (3364/3929) entries shared via 228 shared snapshots (615 times referenced)
+    Managed items info in cache: 147 items
+    Managed items snapshot optimization: 31% (599/1915) entries shared via 30 shared snapshots (110 times referenced)
+    Managed files snapshot optimization: 78% (4594/5895) entries shared via 246 shared snapshots (940 times referenced)
+    Managed missing snapshot optimization: 83% (5149/6206) entries shared via 317 shared snapshots (875 times referenced)
+
+WARNING in C:/workspace_angular/ShopFlow-Frontend/src/app/modules/auth/register/register.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 924 bytes with a total of 2.90 kB.
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/auth/register/register.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 924 bytes with a total of 2.90 kB.
+    at addWarning (C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\utils\webpack-diagnostics.js:12:31)
+    at C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\tools\webpack\plugins\any-component-style-budget-checker.js:74:70
+    at fn (C:\workspace_angular\ShopFlow-Frontend\node_modules\webpack\lib\Compilation.js:491:10)
+    at _next3 (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:21:1)
+    at eval (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:37:1)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+WARNING in C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 4.47 kB with a total of 6.47 kB.
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 4.47 kB with a total of 6.47 kB.
+    at addWarning (C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\utils\webpack-diagnostics.js:12:31)
+    at C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\tools\webpack\plugins\any-component-style-budget-checker.js:74:70
+    at fn (C:\workspace_angular\ShopFlow-Frontend\node_modules\webpack\lib\Compilation.js:491:10)
+    at _next3 (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:21:1)
+    at eval (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:37:1)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+WARNING in C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navbar/navbar.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 2.72 kB with a total of 4.72 kB.
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navbar/navbar.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 2.72 kB with a total of 4.72 kB.
+    at addWarning (C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\utils\webpack-diagnostics.js:12:31)
+    at C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\tools\webpack\plugins\any-component-style-budget-checker.js:74:70
+    at fn (C:\workspace_angular\ShopFlow-Frontend\node_modules\webpack\lib\Compilation.js:491:10)
+    at _next3 (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:21:1)
+    at eval (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:37:1)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    [webpack.cache.PackFileCacheStrategy] Storing pack...
+    [webpack.cache.PackFileCacheStrategy] Capturing build dependencies... ()
+<t> [webpack.cache.PackFileCacheStrategy] resolve build dependencies: 1.7949 ms
+<t> [webpack.cache.PackFileCacheStrategy] snapshot build dependencies: 0.1249 
+ms
+    [webpack.cache.PackFileCacheStrategy] Captured build dependencies
+    [webpack.cache.PackFileCacheStrategy] 1732 fresh items in cache put into 
+pack 0
+
+ERROR in C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 2.47 kB with a total of 6.47 kB.
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 2.47 kB with a total of 6.47 kB.
+    at addError (C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\utils\webpack-diagnostics.js:16:29)
+    at C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\tools\webpack\plugins\any-component-style-budget-checker.js:77:68
+    at fn (C:\workspace_angular\ShopFlow-Frontend\node_modules\webpack\lib\Compilation.js:491:10)
+    at _next3 (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:21:1)
+    at eval (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:37:1)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+ERROR in C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navbar/navbar.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 740 bytes with a total of 4.72 kB.
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navbar/navbar.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 740 bytes with a total of 4.72 kB.
+    at addError (C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\utils\webpack-diagnostics.js:16:29)
+    at C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angular\src\tools\webpack\plugins\any-component-style-budget-checker.js:77:68
+    at fn (C:\workspace_angular\ShopFlow-Frontend\node_modules\webpack\lib\Compilation.js:491:10)
+    at _next3 (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:21:1)
+    at eval (eval at create (C:\workspace_angular\ShopFlow-Frontend\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:37:1)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+2026-04-29 19:35:17: webpack 5.94.0 compiled in 14866 ms (ee92dc3d57cec70e)
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|C:\workspace_angular\ShopFlow-Frontend\node_modules\mini-css-extract-plugin\di
+st\loader.js!C:\workspace_angular\ShopFlow-Frontend\node_modules\css-loader\dis
+t\cjs.js??ruleSet[1].rules[5].rules[0].oneOf[0].use[1]!C:\workspace_angular\Sho
+pFlow-Frontend\node_modules\postcss-loader\dist\cjs.js??ruleSet[1].rules[5].rul
+es[0].oneOf[0].use[2]!C:\workspace_angular\ShopFlow-Frontend\node_modules\resol
+ve-url-loader\index.js??ruleSet[1].rules[5].rules[1].use[0]!C:\workspace_angula
+r\ShopFlow-Frontend\node_modules\sass-loader\dist\cjs.js??ruleSet[1].rules[5].r
+ules[1].use[1]!C:\workspace_angular\ShopFlow-Frontend\src\styles.scss?ngGlobalS
+tyle': 2.9966 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\platform-browser
+\fesm2022\platform-browser.mjs': 1.9418 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angu
+lar\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\workspace_
+angular\ShopFlow-Frontend\node_modules\@ngtools\webpack\src\ivy\index.js!C:\wor
+kspace_angular\ShopFlow-Frontend\src\app\shared\components\navbar\navbar.compon
+ent.ts': 2.9206 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\core\fesm2022\co
+re.mjs': 1.6372 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\menu.mjs': 1.2837 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\button.mjs': 1.1192 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\icon.mjs': 1.8611 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\tooltip.mjs': 1.1635 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\common\fesm2022\
+common.mjs': 2.0287 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angu
+lar\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\workspace_
+angular\ShopFlow-Frontend\node_modules\@ngtools\webpack\src\ivy\index.js!C:\wor
+kspace_angular\ShopFlow-Frontend\src\app\modules\home\home.component.ts': 
+2.2144 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angu
+lar\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\workspace_
+angular\ShopFlow-Frontend\node_modules\@ngtools\webpack\src\ivy\index.js!C:\wor
+kspace_angular\ShopFlow-Frontend\src\app\modules\auth\register\register.compone
+nt.ts': 1.5828 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\router\fesm2022\
+router.mjs': 3.0263 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\build-angu
+lar\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\workspace_
+angular\ShopFlow-Frontend\node_modules\rxjs\dist\esm\index.js': 1.1269 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\core.mjs': 1.5583 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\chips.mjs': 1.76 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\cdk\fesm2022\por
+tal.mjs': 1.5609 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\cdk\fesm2022\scr
+olling.mjs': 5.4466 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\form-field.mjs': 1.0338 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\material\fesm202
+2\stepper.mjs': 1.1955 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/modules
+|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-de
+vkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0
+]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\forms\fesm2022\f
+orms.mjs': 2.8004 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'FlagDependencyExpor
+tsPlugin|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\bu
+ild-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\wo
+rkspace_angular\ShopFlow-Frontend\node_modules\rxjs\dist\esm\internal\operators
+\zipAll.js': 1.7608 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@ang
+ular-devkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2
+].use[0]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\core\fesm
+2022\core.mjs|runtime': 3.4547 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\bui
+ld-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\wor
+kspace_angular\ShopFlow-Frontend\node_modules\rxjs\dist\esm\internal\scheduler\
+timeoutProvider.js|runtime': 6.1244 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\bui
+ld-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\wor
+kspace_angular\ShopFlow-Frontend\node_modules\@ngtools\webpack\src\ivy\index.js
+!C:\workspace_angular\ShopFlow-Frontend\src\main.ts|41a8178ecd445f31|runtime': 
+4.6779 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@ang
+ular-devkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2
+].use[0]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\router\fe
+sm2022\router.mjs|f0e6490b5bf23a18|runtime': 2.6449 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular-devkit\bui
+ld-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2].use[0]!C:\wor
+kspace_angular\ShopFlow-Frontend\node_modules\@ngtools\webpack\src\ivy\index.js
+!C:\workspace_angular\ShopFlow-Frontend\src\app\modules\home\home.component.ts|
+9a8ac4c0576229f5|runtime': 2.0936 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 'Compilation/codeGen
+eration|javascript/esm|C:\workspace_angular\ShopFlow-Frontend\node_modules\@ang
+ular-devkit\build-angular\src\tools\babel\webpack-loader.js??ruleSet[1].rules[2
+].use[0]!C:\workspace_angular\ShopFlow-Frontend\node_modules\@angular\cdk\fesm2
+022\a11y.mjs|57f395aed6282f85|runtime': 1.0211 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 
+'Compilation/assets|chunk792': 8.2699 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 
+'Compilation/assets|chunk370': 1.0456 ms
+    [webpack.cache.PackFileCacheStrategy] Serialization of 
+'Compilation/assets|chunk348': 1.202 ms
+<t> [webpack.cache.PackFileCacheStrategy] store pack: 341.1598 ms
+    [webpack.cache.PackFileCacheStrategy] Stored pack (1732 items, 1 files, 47 
+MiB)
+Ô£ö Browser application bundle generation complete.
+
+Warning: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/auth/register/r
+egister.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 
+924 bytes with a total of 2.90 kB.
+
+Warning: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.compo
+nent.scss exceeded maximum budget. Budget 2.00 kB was not met by 4.47 kB with 
+a total of 6.47 kB.
+
+Warning: C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navba
+r/navbar.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 
+2.72 kB with a total of 4.72 kB.
+
+
+
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/modules/home/home.compone
+nt.scss exceeded maximum budget. Budget 4.00 kB was not met by 2.47 kB with a 
+total of 6.47 kB.
+
+Error: C:/workspace_angular/ShopFlow-Frontend/src/app/shared/components/navbar/
+navbar.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 
+740 bytes with a total of 4.72 kB.
+
+

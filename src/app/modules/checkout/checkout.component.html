@@ -1,0 +1,267 @@
+<div class="checkout-page container">
+
+  <!-- Progress steps -->
+  <div class="checkout-steps">
+    <div class="cs-step" [class.active]="step >= 1" [class.done]="step > 1">
+      <div class="cs-dot">
+        <mat-icon *ngIf="step > 1">check</mat-icon>
+        <span *ngIf="step <= 1">1</span>
+      </div>
+      <span>Livraison</span>
+    </div>
+    <div class="cs-line" [class.done]="step > 1"></div>
+    <div class="cs-step" [class.active]="step >= 2" [class.done]="step > 2">
+      <div class="cs-dot">
+        <mat-icon *ngIf="step > 2">check</mat-icon>
+        <span *ngIf="step <= 2">2</span>
+      </div>
+      <span>Récapitulatif</span>
+    </div>
+    <div class="cs-line" [class.done]="step > 2"></div>
+    <div class="cs-step" [class.active]="step >= 3">
+      <div class="cs-dot">
+        <mat-icon *ngIf="step >= 3">check</mat-icon>
+        <span *ngIf="step < 3">3</span>
+      </div>
+      <span>Confirmation</span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- ── Étape 1 : Adresse ── -->
+    <div class="checkout-layout" *ngIf="step === 1">
+      <div class="checkout-main">
+        <div class="step-card">
+          <h2 class="step-title">
+            <mat-icon>location_on</mat-icon>
+            Adresse de livraison
+          </h2>
+
+          <div class="no-address" *ngIf="addresses.length === 0">
+            <mat-icon>location_off</mat-icon>
+            <p>Aucune adresse enregistrée</p>
+            <a mat-raised-button color="primary" routerLink="/profile">
+              <mat-icon>add_location_alt</mat-icon>
+              Ajouter une adresse
+            </a>
+          </div>
+
+          <div class="addresses-list" *ngIf="addresses.length > 0">
+            <div class="addr-option"
+                 *ngFor="let addr of addresses"
+                 [class.selected]="selectedAddr === addr.id"
+                 (click)="selectedAddr = addr.id">
+              <div class="addr-radio">
+                <div class="radio-dot"
+                     [class.active]="selectedAddr === addr.id">
+                </div>
+              </div>
+              <div class="addr-info">
+                <div class="addr-main">{{ addr.rue }}</div>
+                <div class="addr-sub">
+                  {{ addr.ville }}, {{ addr.codePostal }} — {{ addr.pays }}
+                </div>
+              </div>
+              <span class="principal-tag" *ngIf="addr.principal">
+                Principale
+              </span>
+            </div>
+          </div>
+
+          <a mat-button routerLink="/profile" class="add-addr-link">
+            <mat-icon>add_location_alt</mat-icon>
+            Ajouter une adresse
+          </a>
+        </div>
+      </div>
+
+      <!-- Résumé panier -->
+      <div class="checkout-summary" *ngIf="cart">
+        <div class="summary-mini">
+          <h3>Résumé ({{ cart.items }} article{{ cart.items > 1 ? 's' : '' }})</h3>
+          <div class="mini-row">
+            <span>Sous-total</span>
+            <span>{{ cart.sousTotal | number:'1.0-0' }} TND</span>
+          </div>
+          <div class="mini-row green" *ngIf="cart.remise > 0">
+            <span>Remise</span>
+            <span>-{{ cart.remise | number:'1.0-0' }} TND</span>
+          </div>
+          <div class="mini-row">
+            <span>Livraison</span>
+            <span *ngIf="cart.fraisLivraison > 0">
+              {{ cart.fraisLivraison | number:'1.0-0' }} TND
+            </span>
+            <span class="free" *ngIf="cart.fraisLivraison === 0">
+              Gratuite
+            </span>
+          </div>
+          <div class="mini-total">
+            <span>Total</span>
+            <strong>{{ cart.total | number:'1.0-0' }} TND</strong>
+          </div>
+          <button mat-raised-button color="primary"
+                  class="next-btn" (click)="goToRecap()"
+                  [disabled]="!selectedAddr || addresses.length === 0">
+            <mat-icon>arrow_forward</mat-icon>
+            Continuer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Étape 2 : Récapitulatif ── -->
+    <div class="checkout-layout" *ngIf="step === 2">
+      <div class="checkout-main">
+        <div class="step-card">
+          <h2 class="step-title">
+            <mat-icon>receipt_long</mat-icon>
+            Récapitulatif de la commande
+          </h2>
+
+          <!-- Adresse choisie -->
+          <div class="recap-section">
+            <h4>
+              <mat-icon>location_on</mat-icon> Livraison à
+            </h4>
+            <div class="recap-addr"
+                 *ngIf="getSelectedAddress() as addr">
+              <strong>{{ addr.rue }}</strong>
+              <span>{{ addr.ville }}, {{ addr.codePostal }}</span>
+              <span>{{ addr.pays }}</span>
+            </div>
+          </div>
+
+          <!-- Articles -->
+          <div class="recap-section">
+            <h4>
+              <mat-icon>shopping_cart</mat-icon>
+              Articles ({{ cart!.items }})
+            </h4>
+            <div class="recap-items">
+              <div class="recap-item"
+                   *ngFor="let item of cart!['lignes'] || []">
+                <div class="ri-img">
+                  <img *ngIf="item.productImageUrl"
+                       [src]="item.productImageUrl"
+                       [alt]="item.productNom">
+                  <mat-icon *ngIf="!item.productImageUrl">
+                    shopping_bag
+                  </mat-icon>
+                </div>
+                <div class="ri-info">
+                  <span class="ri-name">{{ item.productNom }}</span>
+                  <span class="ri-qty">× {{ item.quantite }}</span>
+                </div>
+                <span class="ri-price">
+                  {{ (item.prix * item.quantite) | number:'1.0-0' }} TND
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paiement simulé -->
+          <div class="recap-section payment-section">
+            <h4>
+              <mat-icon>payment</mat-icon>
+              Mode de paiement
+            </h4>
+            <div class="payment-option selected">
+              <mat-icon>account_balance_wallet</mat-icon>
+              <div>
+                <strong>Paiement à la livraison</strong>
+                <small>Cash ou carte bancaire au moment de la livraison</small>
+              </div>
+              <div class="payment-check">
+                <mat-icon>check_circle</mat-icon>
+              </div>
+            </div>
+          </div>
+
+          <div class="recap-actions">
+            <button mat-stroked-button (click)="step = 1">
+              <mat-icon>arrow_back</mat-icon> Modifier
+            </button>
+            <button mat-raised-button color="primary"
+                    class="order-btn" (click)="placeOrder()"
+                    [disabled]="ordering">
+              <mat-spinner diameter="22" *ngIf="ordering"></mat-spinner>
+              <ng-container *ngIf="!ordering">
+                <mat-icon>check</mat-icon>
+                Confirmer la commande
+                — {{ cart!.total | number:'1.0-0' }} TND
+              </ng-container>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-summary">
+        <div class="summary-mini">
+          <h3>Total</h3>
+          <div class="mini-row">
+            <span>Sous-total</span>
+            <span>{{ cart!.sousTotal | number:'1.0-0' }} TND</span>
+          </div>
+          <div class="mini-row green" *ngIf="cart!.remise > 0">
+            <span>Remise</span>
+            <span>-{{ cart!.remise | number:'1.0-0' }} TND</span>
+          </div>
+          <div class="mini-row">
+            <span>Livraison</span>
+            <span *ngIf="cart!.fraisLivraison > 0">
+              {{ cart!.fraisLivraison | number:'1.0-0' }} TND
+            </span>
+            <span class="free" *ngIf="cart!.fraisLivraison === 0">
+              Gratuite 🎉
+            </span>
+          </div>
+          <div class="mini-total">
+            <span>Total TTC</span>
+            <strong>{{ cart!.total | number:'1.0-0' }} TND</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Étape 3 : Confirmation ── -->
+    <div class="confirmation" *ngIf="step === 3 && confirmedOrder">
+      <div class="confirm-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <h2>Commande confirmée !</h2>
+      <p>Merci pour votre commande. Vous recevrez une confirmation.</p>
+
+      <div class="confirm-card">
+        <div class="confirm-row">
+          <span>N° commande</span>
+          <code>{{ confirmedOrder.numeroCommande }}</code>
+        </div>
+        <div class="confirm-row">
+          <span>Total payé</span>
+          <strong>{{ confirmedOrder.totalTTC | number:'1.0-0' }} TND</strong>
+        </div>
+        <div class="confirm-row">
+          <span>Statut</span>
+          <span class="status-badge status-pending">En attente</span>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <a mat-stroked-button routerLink="/orders">
+          <mat-icon>receipt_long</mat-icon> Voir mes commandes
+        </a>
+        <a mat-raised-button color="primary" routerLink="/products">
+          <mat-icon>explore</mat-icon> Continuer mes achats
+        </a>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

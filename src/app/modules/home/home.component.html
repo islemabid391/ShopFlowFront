@@ -1,0 +1,189 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content fade-in-up">
+    <span class="hero-badge">
+      <mat-icon>local_offer</mat-icon> Nouvelle collection 2026
+    </span>
+    <h1>Bienvenue sur <span class="gradient-text">ShopFlow</span></h1>
+    <p>Découvrez des milliers de produits livrés rapidement partout en Tunisie</p>
+    <div class="hero-actions">
+      <a mat-raised-button color="primary" routerLink="/products" class="hero-btn">
+        <mat-icon>explore</mat-icon> Explorer le catalogue
+      </a>
+      <a mat-stroked-button routerLink="/register" class="hero-btn-outline"
+         *ngIf="!auth.isLoggedIn()">
+        <mat-icon>person_add</mat-icon> Rejoindre gratuitement
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>1000+</strong><span>Produits</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>500+</strong><span>Vendeurs</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>24h</strong><span>Livraison</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-blob">
+      <mat-icon>shopping_bag</mat-icon>
+    </div>
+  </div>
+</section>
+
+<!-- Catégories -->
+<section class="section" *ngIf="categories.length > 0">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nos catégories</h2>
+      <a routerLink="/products" mat-button color="primary">
+        Voir tout <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+    <div class="categories-grid">
+      <a class="cat-card" *ngFor="let cat of categories"
+         [routerLink]="['/products']"
+         [queryParams]="{categoryId: cat.id}">
+        <div class="cat-icon"><mat-icon>category</mat-icon></div>
+        <span>{{ cat.nom }}</span>
+        <small *ngIf="cat.sousCategories.length > 0">
+          {{ cat.sousCategories.length }} sous-catégories
+        </small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Promotions -->
+<section class="section promo-section" *ngIf="promo.length > 0">
+  <div class="container">
+    <div class="section-header">
+      <h2>🔥 Promotions en cours</h2>
+      <a routerLink="/products" [queryParams]="{promoOnly:true}"
+         mat-button color="primary">
+        Voir tout <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card fade-in-up" *ngFor="let p of promo">
+        <a [routerLink]="['/products', p.id]" class="product-img-wrap">
+          <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.nom" loading="lazy">
+          <div class="product-img-placeholder" *ngIf="!p.imageUrl">
+            <mat-icon>shopping_bag</mat-icon>
+          </div>
+          <div class="promo-badge">-{{ getDiscount(p) }}%</div>
+        </a>
+        <div class="product-body">
+          <div class="product-categories">
+            <span class="cat-tag" *ngFor="let c of p.categories.slice(0,1)">{{ c }}</span>
+          </div>
+          <h3 class="product-name">
+            <a [routerLink]="['/products', p.id]">{{ p.nom }}</a>
+          </h3>
+          <div class="product-prices">
+            <span class="price-promo">{{ p.prixPromo | number:'1.0-0' }} TND</span>
+            <span class="price-old">{{ p.prix | number:'1.0-0' }} TND</span>
+          </div>
+          <button mat-raised-button color="primary" class="add-btn"
+                  *ngIf="auth.isCustomer()"
+                  (click)="addToCart(p.id, p.nom)">
+            <mat-icon>add_shopping_cart</mat-icon> Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Nouveautés -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nouveautés</h2>
+      <a routerLink="/products" mat-button color="primary">
+        Voir tout <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="products-grid" *ngIf="loading">
+      <div class="skeleton-card" *ngFor="let s of skeletons">
+        <div class="skeleton" style="height:200px;border-radius:12px 12px 0 0"></div>
+        <div style="padding:1rem;display:flex;flex-direction:column;gap:.5rem">
+          <div class="skeleton" style="height:12px;width:50%"></div>
+          <div class="skeleton" style="height:18px"></div>
+          <div class="skeleton" style="height:14px;width:40%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produits -->
+    <div class="products-grid" *ngIf="!loading">
+      <div class="product-card fade-in-up" *ngFor="let p of featured">
+        <a [routerLink]="['/products', p.id]" class="product-img-wrap">
+          <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.nom" loading="lazy">
+          <div class="product-img-placeholder" *ngIf="!p.imageUrl">
+            <mat-icon>shopping_bag</mat-icon>
+          </div>
+          <div class="promo-badge" *ngIf="p.enPromotion">
+            -{{ getDiscount(p) }}%
+          </div>
+        </a>
+        <div class="product-body">
+          <div class="product-categories">
+            <span class="cat-tag"
+                  *ngFor="let c of p.categories.slice(0,1)">{{ c }}</span>
+          </div>
+          <h3 class="product-name">
+            <a [routerLink]="['/products', p.id]">{{ p.nom }}</a>
+          </h3>
+          <div class="product-rating">
+            <ng-container *ngIf="p.noteMoyenne; else noReview">
+              <mat-icon class="star">star</mat-icon>
+              <span>{{ p.noteMoyenne | number:'1.1-1' }}</span>
+              <small>({{ p.nombreAvis }})</small>
+            </ng-container>
+            <ng-template #noReview>
+              <small class="no-review">Aucun avis</small>
+            </ng-template>
+          </div>
+          <div class="product-prices">
+            <span class="price-promo"
+                  *ngIf="p.enPromotion">
+              {{ p.prixPromo | number:'1.0-0' }} TND
+            </span>
+            <span class="price-old"
+                  *ngIf="p.enPromotion">
+              {{ p.prix | number:'1.0-0' }}
+            </span>
+            <span class="price-main"
+                  *ngIf="!p.enPromotion">
+              {{ p.prix | number:'1.0-0' }} TND
+            </span>
+          </div>
+          <button mat-raised-button color="primary" class="add-btn"
+                  *ngIf="auth.isCustomer()"
+                  (click)="addToCart(p.id, p.nom)">
+            <mat-icon>add_shopping_cart</mat-icon> Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item" *ngFor="let f of featuresList">
+        <div class="feature-icon-wrap">
+          <mat-icon>{{ f.icon }}</mat-icon>
+        </div>
+        <div>
+          <strong>{{ f.title }}</strong>
+          <p>{{ f.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

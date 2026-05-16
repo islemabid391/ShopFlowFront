@@ -1,0 +1,415 @@
+/* Variables de thème - À adapter selon tes couleurs globales */
+:root {
+  --primary: #3f51b5;
+  --surface: #ffffff;
+  --surface2: #f8f9fa;
+  --border: #e0e0e0;
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --radius-md: 12px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --transition: all 0.3s ease;
+}
+
+.admin-page {
+  padding: 2rem 1.5rem;
+  background-color: #f4f7f6;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.page-title mat-icon {
+  font-size: 2.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* --- KPI Grid & Cards --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: var(--transition);
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon mat-icon {
+  font-size: 1.75rem;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Alerte Cards --- */
+.alerts-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.alert-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 300px;
+  font-size: 0.95rem;
+}
+
+.alert-card.warning { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+.alert-card.info { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
+
+/* --- Charts Layout --- */
+.charts-row-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.charts-row-2 .span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 1100px) {
+  .charts-row-2 .span-2 { grid-column: span 1; }
+}
+
+.chart-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+
+.chart-body { height: 250px; }
+.chart-body.tall { height: 350px; }
+
+/* --- Tables & Data Rows --- */
+.section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* Custom Data Table (KPI-style) */
+.dt-header, .dt-row {
+  display: grid;
+  grid-template-columns: 50px 2fr 1fr 1fr 120px;
+  padding: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.dt-header {
+  background: var(--surface2);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  border-radius: 8px 8px 0 0;
+}
+
+.prod-name { font-weight: 600; color: var(--text-primary); }
+
+.stock-cell {
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+.stock-cell.critical { color: #d32f2f; background: #ffebee; }
+.stock-cell.low { color: #f57c00; background: #fff3e0; }
+.stock-cell.ok { color: #388e3c; background: #e8f5e9; }
+
+/* --- Status Badges --- */
+.status-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-pending { background: #eeeeee; color: #616161; }
+.status-paid { background: #e8f5e9; color: #2e7d32; }
+.status-shipped { background: #e3f2fd; color: #1565c0; }
+.status-delivered { background: #f3e5f5; color: #7b1fa2; }
+.status-cancelled { background: #ffebee; color: #c62828; }
+
+/* --- Reviews Moderation --- */
+.rev-mod-card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  background: var(--surface2);
+}
+
+.rev-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.rev-mod-body { flex: 1; }
+
+.rev-mod-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.rev-comment {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0.5rem 0;
+}
+
+/* --- Users Breakdown List --- */
+.users-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bd-info {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.bd-bar {
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bd-fill {
+  height: 100%;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Utility classes for roles */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.role-admin { background: #f3e5f5; color: #9c27b0; }
+.role-seller { background: #fff3e0; color: #e65100; }
+.role-customer { background: #e3f2fd; color: #1565c0; }
+
+/* --- TABLEAU UTILISATEURS RÉCENTS (Design Grid) --- */
+.users-table-wrap {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ut-header {
+  display: grid;
+  grid-template-columns: 2.5fr 2fr 1.2fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ut-row {
+  display: grid;
+  grid-template-columns: 2.5fr 2fr 1.2fr 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--border);
+  transition: var(--transition);
+  font-size: 0.875rem;
+}
+
+.ut-row:hover {
+  background: var(--surface2);
+}
+
+.ut-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ut-user .ut-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.ut-user .ut-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ut-email {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+/* Chips des Rôles */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Point d'état (Actif/Inactif) */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot.active {
+  background: #4caf50;
+  box-shadow: 0 0 0 2px #e8f5e9;
+}
+
+.status-dot.inactive {
+  background: #f44336;
+  box-shadow: 0 0 0 2px #fce4ec;
+}
+
+/* Boutons d'action spécifiques au tableau */
+.toggle-btn {
+  border-radius: 50px !important;
+  font-size: 0.75rem !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}

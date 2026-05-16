@@ -1,0 +1,64 @@
+<footer class="footer">
+  <div class="footer-content container">
+
+    <div class="footer-brand">
+      <div class="brand">
+        <mat-icon>shopping_bag</mat-icon>
+        <span>ShopFlow</span>
+      </div>
+      <p>La marketplace tunisienne moderne.<br>
+         Achetez et vendez en toute sécurité.</p>
+      <div class="social-links">
+        <button mat-icon-button>
+          <mat-icon>facebook</mat-icon>
+        </button>
+        <button mat-icon-button>
+          <mat-icon>instagram</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <h4>Navigation</h4>
+      <a *ngFor="let l of links"
+         [routerLink]="l.path">{{ l.label }}</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <div class="contact-item">
+        <mat-icon>email</mat-icon>
+        <span>contact@shopflow.tn</span>
+      </div>
+      <div class="contact-item">
+        <mat-icon>phone</mat-icon>
+        <span>+216 71 000 000</span>
+      </div>
+      <div class="contact-item">
+        <mat-icon>location_on</mat-icon>
+        <span>Tunis, Tunisie</span>
+      </div>
+    </div>
+
+    <div class="footer-badges">
+      <h4>Sécurité</h4>
+      <div class="badge-item">
+        <mat-icon>lock</mat-icon>
+        <span>Paiement sécurisé</span>
+      </div>
+      <div class="badge-item">
+        <mat-icon>verified_user</mat-icon>
+        <span>Vendeurs vérifiés</span>
+      </div>
+      <div class="badge-item">
+        <mat-icon>local_shipping</mat-icon>
+        <span>Livraison rapide</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ currentYear }} ShopFlow — Tous droits réservés</span>
+  </div>
+</footer>

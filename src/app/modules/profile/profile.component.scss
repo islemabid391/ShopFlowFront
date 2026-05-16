@@ -1,0 +1,126 @@
+.profile-page {
+  padding: 2rem 1.25rem;
+  min-height: calc(100vh - 64px);
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.profile-hero {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-lg); color: #fff;
+  flex-wrap: wrap;
+
+  .big-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 800; flex-shrink: 0;
+    border: 3px solid rgba(255,255,255,.4);
+  }
+
+  h1 { font-size: 1.5rem; font-weight: 800; margin: 0 0 .25rem; }
+  p  { opacity: .85; font-size: .9rem; margin: 0 0 .5rem; }
+}
+
+.role-badge {
+  background: rgba(255,255,255,.2);
+  padding: .2rem .625rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+
+.profile-tabs {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 1.5rem;
+}
+
+.profile-form {
+  max-width: 500px;
+  display: flex; flex-direction: column; gap: .875rem;
+}
+
+.two-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .875rem;
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+
+.save-btn {
+  height: 46px; border-radius: 50px !important;
+  display: flex; align-items: center;
+  justify-content: center; gap: .5rem;
+  width: fit-content;
+}
+
+// Addresses
+.addresses-list {
+  display: flex; flex-direction: column; gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.address-card {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+
+  .addr-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #e8eaf6; display: flex;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    mat-icon { color: var(--primary); }
+  }
+
+  .addr-info { flex: 1; }
+  .addr-main { font-weight: 600; font-size: .9rem; }
+  .addr-sub  { font-size: .8rem; color: var(--text-secondary); }
+}
+
+.principal-badge {
+  display: flex; align-items: center; gap: .2rem;
+  background: #e8f5e9; color: #2e7d32;
+  padding: .2rem .6rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 700;
+  mat-icon { font-size: .8rem; }
+}
+
+.empty-addr {
+  text-align: center; padding: 2rem;
+  color: var(--text-secondary);
+  mat-icon { font-size: 2.5rem; color: var(--border);
+             width: 2.5rem; height: 2.5rem; }
+  p { margin-top: .5rem; }
+}
+
+.addr-form {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex; flex-direction: column; gap: .75rem;
+
+  h3 { font-size: 1rem; font-weight: 700;
+       color: var(--text-primary); margin-bottom: .25rem; }
+}
+
+.addr-form-actions {
+  display: flex; gap: .75rem; justify-content: flex-end;
+  button { border-radius: 50px !important; }
+}
+
+.add-addr-btn {
+  border-radius: 50px !important;
+  display: flex; align-items: center; gap: .4rem;
+}

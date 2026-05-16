@@ -1,0 +1,141 @@
+<div class="dashboard-page container">
+
+  <div class="dash-header">
+    <div>
+      <h1 class="page-title">
+        <mat-icon>storefront</mat-icon>
+        Dashboard Vendeur
+      </h1>
+      <p class="subtitle">
+        Bonjour, {{ auth.currentUser?.prenom }} 👋
+      </p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/products">
+      <mat-icon>add</mat-icon> Nouveau produit
+    </a>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card" *ngFor="let s of statCards">
+        <div class="kpi-icon" [style.background]="s.bg"
+             [style.color]="s.color">
+          <mat-icon>{{ s.icon }}</mat-icon>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-value" [style.color]="s.color">{{ s.value }}</div>
+          <div class="kpi-label">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerte stock faible -->
+    <div class="alert-banner" *ngIf="getLowStockCount() > 0">
+      <mat-icon>warning</mat-icon>
+      <strong>{{ getLowStockCount() }} produit(s)</strong> avec un stock faible (≤ 5) !
+      Pensez à réapprovisionner.
+    </div>
+
+    <!-- Chart stock -->
+    <div class="chart-card" style="margin-bottom:1.5rem">
+      <div class="chart-header">
+        <div>
+          <h3>Stock de mes produits</h3>
+          <small>Vue d'ensemble — rouge = stock critique</small>
+        </div>
+        <mat-icon class="chart-icon">inventory_2</mat-icon>
+      </div>
+      <div class="chart-body">
+        <canvas #stockChart></canvas>
+      </div>
+    </div>
+
+    <!-- Mes produits -->
+    <div class="section">
+      <div class="section-header">
+        <h2><mat-icon>inventory_2</mat-icon> Mes produits</h2>
+      </div>
+      <div class="products-table-wrap">
+        <table mat-table [dataSource]="products" class="products-table">
+
+          <ng-container matColumnDef="nom">
+            <th mat-header-cell *matHeaderCellDef>Produit</th>
+            <td mat-cell *matCellDef="let p">
+              <div class="product-cell">
+                <div class="prod-img">
+                  <img *ngIf="p.imageUrl"
+                       [src]="p.imageUrl" [alt]="p.nom">
+                  <mat-icon *ngIf="!p.imageUrl">shopping_bag</mat-icon>
+                </div>
+                <div>
+                  <div class="prod-name">{{ p.nom }}</div>
+                  <div class="prod-cats">
+                    {{ p.categories.join(', ') }}
+                  </div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="prix">
+            <th mat-header-cell *matHeaderCellDef>Prix</th>
+            <td mat-cell *matCellDef="let p">
+              <div>
+                <span class="price-main"
+                      [class.strike]="p.enPromotion">
+                  {{ p.prix | number:'1.0-0' }} TND
+                </span>
+                <span class="price-promo" *ngIf="p.enPromotion">
+                  {{ p.prixPromo | number:'1.0-0' }} TND
+                </span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="stock">
+            <th mat-header-cell *matHeaderCellDef>Stock</th>
+            <td mat-cell *matCellDef="let p">
+              <span class="stock-chip"
+                    [class.critical]="p.stock === 0"
+                    [class.low]="p.stock > 0 && p.stock <= 5"
+                    [class.ok]="p.stock > 5">
+                {{ p.stock }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="statut">
+            <th mat-header-cell *matHeaderCellDef>Statut</th>
+            <td mat-cell *matCellDef="let p">
+              <span class="mini-badge"
+                    [class.active]="p.actif"
+                    [class.inactive]="!p.actif">
+                {{ p.actif ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let p">
+              <a mat-icon-button [routerLink]="['/products', p.id]"
+                 matTooltip="Voir">
+                <mat-icon>visibility</mat-icon>
+              </a>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

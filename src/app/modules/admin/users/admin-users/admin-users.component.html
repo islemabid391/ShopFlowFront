@@ -1,0 +1,113 @@
+<div class="admin-page container">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        <mat-icon>group</mat-icon> Gestion des utilisateurs
+      </h1>
+      <p class="subtitle">{{ users.length }} utilisateur(s) inscrits</p>
+    </div>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- Stats mini -->
+    <div class="mini-stats">
+      <div class="mini-stat">
+        <mat-icon>group</mat-icon>
+        <span>{{ getStats().total }} Total</span>
+      </div>
+      <div class="mini-stat">
+        <mat-icon style="color:#9c27b0">admin_panel_settings</mat-icon>
+        <span>{{ getStats().admins }} Admins</span>
+      </div>
+      <div class="mini-stat">
+        <mat-icon style="color:#ff9800">storefront</mat-icon>
+        <span>{{ getStats().sellers }} Vendeurs</span>
+      </div>
+      <div class="mini-stat">
+        <mat-icon style="color:#2196f3">person</mat-icon>
+        <span>{{ getStats().customers }} Clients</span>
+      </div>
+      <div class="mini-stat">
+        <mat-icon style="color:#4caf50">check_circle</mat-icon>
+        <span>{{ getStats().actifs }} Actifs</span>
+      </div>
+    </div>
+
+    <!-- Recherche -->
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Rechercher un utilisateur...</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [(ngModel)]="search"
+             (ngModelChange)="onSearch()"
+             placeholder="Nom, email, rôle">
+      <button mat-icon-button matSuffix
+              *ngIf="search" (click)="search=''; onSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <!-- Table -->
+    <div class="users-list">
+      <div class="user-header">
+        <span>Utilisateur</span>
+        <span>Email</span>
+        <span>Rôle</span>
+        <span>Inscription</span>
+        <span>Statut</span>
+        <span>Action</span>
+      </div>
+
+      <div class="user-row"
+           *ngFor="let u of filtered">
+        <div class="user-cell">
+          <div class="avatar"
+               [style.background]="getRoleColor(u.role) + '20'"
+               [style.color]="getRoleColor(u.role)">
+            {{ u.prenom?.charAt(0)?.toUpperCase() }}
+          </div>
+          <div>
+            <div class="user-name">{{ u.prenom }} {{ u.nom }}</div>
+          </div>
+        </div>
+        <span class="user-email">{{ u.email }}</span>
+        <span class="role-chip"
+              [ngClass]="'role-' + u.role.toLowerCase()">
+          <mat-icon>{{ getRoleIcon(u.role) }}</mat-icon>
+          {{ u.role }}
+        </span>
+        <span class="date-cell">
+          {{ u.dateCreation | date:'dd/MM/yyyy' }}
+        </span>
+        <span>
+          <span class="status-chip"
+                [class.active]="u.actif"
+                [class.inactive]="!u.actif">
+            {{ u.actif ? 'Actif' : 'Inactif' }}
+          </span>
+        </span>
+        <span>
+          <button mat-stroked-button
+                  [color]="u.actif ? 'warn' : 'primary'"
+                  (click)="toggleActive(u)"
+                  class="toggle-btn">
+            <mat-icon>{{ u.actif ? 'block' : 'check_circle' }}</mat-icon>
+            {{ u.actif ? 'Désactiver' : 'Activer' }}
+          </button>
+        </span>
+      </div>
+
+      <div class="empty-state"
+           *ngIf="filtered.length === 0">
+        <mat-icon>search_off</mat-icon>
+        <p>Aucun utilisateur trouvé pour "{{ search }}"</p>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

@@ -1,0 +1,205 @@
+<div class="form-page container">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        <mat-icon>{{ isEdit ? 'edit' : 'add_box' }}</mat-icon>
+        {{ isEdit ? 'Modifier le produit' : 'Nouveau produit' }}
+      </h1>
+      <p class="subtitle">
+        {{ isEdit
+           ? 'Modifiez les informations du produit'
+           : 'Ajoutez un nouveau produit à votre boutique' }}
+      </p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button color="warn"
+              *ngIf="isEdit" (click)="delete()">
+        <mat-icon>delete_outline</mat-icon> Désactiver
+      </button>
+      <a mat-button routerLink="/dashboard/seller">
+        <mat-icon>arrow_back</mat-icon> Retour
+      </a>
+    </div>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <div class="form-layout" *ngIf="!loading">
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="main-form">
+
+      <!-- Infos générales -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <mat-icon>info</mat-icon> Informations générales
+        </h3>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nom du produit *</mat-label>
+          <mat-icon matPrefix>shopping_bag</mat-icon>
+          <input matInput formControlName="nom"
+                 placeholder="Ex: iPhone 15 Pro">
+          <mat-error *ngIf="form.get('nom')?.hasError('required')">
+            Nom requis
+          </mat-error>
+          <mat-error *ngIf="form.get('nom')?.hasError('minlength')">
+            Minimum 3 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <mat-icon matPrefix>description</mat-icon>
+          <textarea matInput formControlName="description"
+                    rows="4"
+                    placeholder="Décrivez votre produit en détail...">
+          </textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>URL Image</mat-label>
+          <mat-icon matPrefix>image</mat-icon>
+          <input matInput formControlName="imageUrl"
+                 placeholder="https://example.com/image.jpg">
+        </mat-form-field>
+
+        <!-- Aperçu image -->
+        <div class="img-preview" *ngIf="form.get('imageUrl')?.value">
+          <img [src]="form.get('imageUrl')?.value" alt="Aperçu">
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Prix -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <mat-icon>sell</mat-icon> Tarification
+        </h3>
+
+        <div class="two-cols">
+          <mat-form-field appearance="outline">
+            <mat-label>Prix normal (TND) *</mat-label>
+            <mat-icon matPrefix>attach_money</mat-icon>
+            <input matInput type="number" formControlName="prix"
+                   placeholder="0.00" step="0.01">
+            <mat-error *ngIf="form.get('prix')?.hasError('required')">
+              Prix requis
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Prix promotionnel (TND)</mat-label>
+            <mat-icon matPrefix>local_offer</mat-icon>
+            <input matInput type="number" formControlName="prixPromo"
+                   placeholder="Laisser vide si pas de promo"
+                   step="0.01">
+            <mat-hint>Optionnel — doit être inférieur au prix normal</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!-- Aperçu remise -->
+        <div class="promo-preview"
+             *ngIf="form.get('prixPromo')?.value &&
+                    form.get('prix')?.value &&
+                    form.get('prixPromo')?.value < form.get('prix')?.value">
+          <mat-icon>local_offer</mat-icon>
+          Remise de
+          <strong>
+            {{ ((1 - form.get('prixPromo')!.value /
+                 form.get('prix')!.value) * 100) | number:'1.0-0' }}%
+          </strong>
+          appliquée !
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Stock & Catégories -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <mat-icon>inventory_2</mat-icon> Stock & Classification
+        </h3>
+
+        <div class="two-cols">
+          <mat-form-field appearance="outline">
+            <mat-label>Stock disponible *</mat-label>
+            <mat-icon matPrefix>inventory</mat-icon>
+            <input matInput type="number" formControlName="stock"
+                   placeholder="0">
+            <mat-error *ngIf="form.get('stock')?.hasError('min')">
+              Stock ne peut pas être négatif
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Catégories</mat-label>
+            <mat-icon matPrefix>category</mat-icon>
+            <mat-select formControlName="categoryIds" multiple>
+              <mat-option *ngFor="let cat of allCats"
+                          [value]="cat.id">
+                {{ cat.parentId ? '→ ' : '' }}{{ cat.nom }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <a mat-stroked-button routerLink="/dashboard/seller">
+          Annuler
+        </a>
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="form.invalid || saving" class="save-btn">
+          <mat-spinner diameter="20" *ngIf="saving"></mat-spinner>
+          <ng-container *ngIf="!saving">
+            <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+            {{ isEdit ? 'Enregistrer les modifications' : 'Créer le produit' }}
+          </ng-container>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Aide -->
+    <aside class="form-aside">
+      <div class="help-card">
+        <h4><mat-icon>tips_and_updates</mat-icon> Conseils</h4>
+        <ul>
+          <li>Utilisez un titre clair et descriptif</li>
+          <li>Ajoutez une description détaillée pour mieux vendre</li>
+          <li>Le prix promotionnel doit être inférieur au prix normal</li>
+          <li>Gardez le stock à jour pour éviter les ruptures</li>
+          <li>Choisissez les bonnes catégories pour la visibilité</li>
+        </ul>
+      </div>
+
+      <div class="stock-indicator"
+           *ngIf="form.get('stock')?.value !== null">
+        <h4>Indicateur stock</h4>
+        <div class="stock-bar-wrap">
+          <div class="stock-bar">
+            <div class="stock-fill"
+                 [style.width.%]="Math.min(form.get('stock')?.value, 100)"
+                 [class.critical]="form.get('stock')?.value === 0"
+                 [class.low]="form.get('stock')?.value > 0 &&
+                               form.get('stock')?.value <= 10"
+                 [class.ok]="form.get('stock')?.value > 10">
+            </div>
+          </div>
+          <span class="stock-val"
+                [class.text-red]="form.get('stock')?.value === 0"
+                [class.text-orange]="form.get('stock')?.value > 0 &&
+                                     form.get('stock')?.value <= 10"
+                [class.text-green]="form.get('stock')?.value > 10">
+            {{ form.get('stock')?.value }} unités
+          </span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

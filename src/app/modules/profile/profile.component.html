@@ -1,0 +1,135 @@
+<div class="profile-page container">
+
+  <div class="page-header">
+    <div class="profile-hero">
+      <div class="big-avatar">
+        {{ auth.currentUser?.prenom?.charAt(0)?.toUpperCase() }}
+      </div>
+      <div>
+        <h1>{{ auth.currentUser?.prenom }} {{ auth.currentUser?.nom }}</h1>
+        <p>{{ auth.currentUser?.email }}</p>
+        <span class="role-badge">{{ auth.currentUser?.role }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-tab-group class="profile-tabs" animationDuration="200ms">
+
+    <!-- Onglet Profil -->
+    <mat-tab label="Informations personnelles">
+      <div class="tab-content">
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()"
+              class="profile-form">
+          <div class="two-cols">
+            <mat-form-field appearance="outline">
+              <mat-label>Prénom</mat-label>
+              <mat-icon matPrefix>badge</mat-icon>
+              <input matInput formControlName="prenom">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nom</mat-label>
+              <mat-icon matPrefix>badge</mat-icon>
+              <input matInput formControlName="nom">
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <mat-icon matPrefix>email</mat-icon>
+            <input matInput [value]="auth.currentUser?.email" disabled>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit"
+                  [disabled]="profileForm.invalid || saving"
+                  class="save-btn">
+            <mat-spinner diameter="20" *ngIf="saving"></mat-spinner>
+            <ng-container *ngIf="!saving">
+              <mat-icon>save</mat-icon> Enregistrer
+            </ng-container>
+          </button>
+        </form>
+      </div>
+    </mat-tab>
+
+    <!-- Onglet Adresses -->
+    <mat-tab label="Mes adresses">
+      <div class="tab-content">
+
+        <div class="addresses-list">
+          <div class="address-card" *ngFor="let addr of addresses">
+            <div class="addr-icon">
+              <mat-icon>location_on</mat-icon>
+            </div>
+            <div class="addr-info">
+              <div class="addr-main">{{ addr.rue }}</div>
+              <div class="addr-sub">
+                {{ addr.ville }}, {{ addr.codePostal }}, {{ addr.pays }}
+              </div>
+            </div>
+            <span class="principal-badge" *ngIf="addr.principal">
+              <mat-icon>check</mat-icon> Principale
+            </span>
+            <button mat-icon-button color="warn"
+                    (click)="deleteAddress(addr.id)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+
+          <div class="empty-addr"
+               *ngIf="addresses.length === 0 && !showAddrForm">
+            <mat-icon>location_off</mat-icon>
+            <p>Aucune adresse enregistrée</p>
+          </div>
+        </div>
+
+        <!-- Form ajout adresse -->
+        <form class="addr-form" *ngIf="showAddrForm"
+              [formGroup]="addressForm" (ngSubmit)="addAddress()">
+          <h3>Nouvelle adresse</h3>
+          <mat-form-field appearance="outline">
+            <mat-label>Rue</mat-label>
+            <mat-icon matPrefix>signpost</mat-icon>
+            <input matInput formControlName="rue"
+                   placeholder="12 Rue de la Liberté">
+          </mat-form-field>
+          <div class="two-cols">
+            <mat-form-field appearance="outline">
+              <mat-label>Ville</mat-label>
+              <input matInput formControlName="ville">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Code postal</mat-label>
+              <input matInput formControlName="codePostal">
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Pays</mat-label>
+            <input matInput formControlName="pays">
+          </mat-form-field>
+
+          <div class="addr-form-actions">
+            <button mat-stroked-button type="button"
+                    (click)="showAddrForm = false">
+              Annuler
+            </button>
+            <button mat-raised-button color="primary" type="submit"
+                    [disabled]="addressForm.invalid || addingAddr">
+              <mat-spinner diameter="18" *ngIf="addingAddr"></mat-spinner>
+              <span *ngIf="!addingAddr">
+                <mat-icon>add</mat-icon> Ajouter
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <button mat-stroked-button color="primary"
+                *ngIf="!showAddrForm"
+                (click)="showAddrForm = true"
+                class="add-addr-btn">
+          <mat-icon>add_location_alt</mat-icon>
+          Ajouter une adresse
+        </button>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

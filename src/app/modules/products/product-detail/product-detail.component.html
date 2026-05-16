@@ -1,0 +1,323 @@
+<div class="loading-center" *ngIf="loading">
+  <mat-spinner diameter="48"></mat-spinner>
+</div>
+
+<div class="not-found-msg" *ngIf="!loading && !product">
+  <mat-icon>search_off</mat-icon>
+  <h2>Produit introuvable</h2>
+  <a mat-raised-button color="primary" routerLink="/products">
+    Retour au catalogue
+  </a>
+</div>
+
+<div class="detail-page container fade-in-up"
+     *ngIf="!loading && product">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a routerLink="/">Accueil</a>
+    <mat-icon>chevron_right</mat-icon>
+    <a routerLink="/products">Catalogue</a>
+    <mat-icon>chevron_right</mat-icon>
+    <span>{{ product.nom }}</span>
+  </nav>
+
+  <!-- Main grid -->
+  <div class="detail-layout">
+
+    <!-- Image -->
+    <div class="detail-gallery">
+      <div class="main-img">
+        <img *ngIf="product.imageUrl"
+             [src]="product.imageUrl" [alt]="product.nom">
+        <div class="img-placeholder" *ngIf="!product.imageUrl">
+          <mat-icon>shopping_bag</mat-icon>
+        </div>
+        <div class="promo-badge" *ngIf="product.enPromotion">
+          -{{ getDiscount() }}%
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+
+      <!-- Catégories -->
+      <div class="cats">
+        <span class="cat-tag"
+              *ngFor="let c of product.categories">{{ c }}</span>
+      </div>
+
+      <h1 class="product-title">{{ product.nom }}</h1>
+
+      <!-- Rating -->
+      <div class="rating-row" *ngIf="reviews.length > 0">
+        <app-rating-stars [value]="avgNote"></app-rating-stars>
+        <span class="rating-val">{{ avgNote | number:'1.1-1' }}</span>
+        <span class="rating-count">({{ reviews.length }} avis)</span>
+      </div>
+      <div class="rating-row" *ngIf="reviews.length === 0">
+        <small class="no-review-yet">Aucun avis pour l'instant</small>
+      </div>
+
+      <div class="seller-info">
+        <mat-icon>storefront</mat-icon>
+        Vendu par <strong>{{ product.sellerNom }}</strong>
+      </div>
+
+      <!-- Prix -->
+      <div class="price-block">
+        <ng-container *ngIf="product.enPromotion">
+          <span class="price-promo">
+            {{ product.prixPromo | number:'1.0-0' }} TND
+          </span>
+          <span class="price-old">
+            {{ product.prix | number:'1.0-0' }} TND
+          </span>
+          <span class="economy">
+            Économisez
+            {{ (product.prix - product.prixPromo!) | number:'1.0-0' }} TND
+          </span>
+        </ng-container>
+        <span class="price-main" *ngIf="!product.enPromotion">
+          {{ product.prix | number:'1.0-0' }} TND
+        </span>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Stock -->
+      <div class="stock-row"
+           [class.in-stock]="product.stock > 5"
+           [class.low-stock]="product.stock > 0 && product.stock <= 5"
+           [class.no-stock]="product.stock === 0">
+        <mat-icon>
+          {{ product.stock > 0 ? 'check_circle' : 'cancel' }}
+        </mat-icon>
+        <ng-container *ngIf="product.stock > 5">
+          En stock ({{ product.stock }} disponibles)
+        </ng-container>
+        <ng-container *ngIf="product.stock > 0 && product.stock <= 5">
+          ⚠️ Plus que {{ product.stock }} en stock !
+        </ng-container>
+        <ng-container *ngIf="product.stock === 0">
+          Rupture de stock
+        </ng-container>
+      </div>
+
+      <!-- Ajouter au panier (Customer connecté + stock > 0) -->
+      <div class="add-section"
+           *ngIf="auth.isCustomer() && product.stock > 0">
+        <div class="qty-control">
+          <button mat-icon-button (click)="decrement()"
+                  [disabled]="quantity <= 1">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="qty-val">{{ quantity }}</span>
+          <button mat-icon-button (click)="increment()"
+                  [disabled]="quantity >= product.stock">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        <button mat-raised-button color="primary"
+                class="add-btn" (click)="addToCart()"
+                [disabled]="adding">
+          <mat-spinner diameter="22" *ngIf="adding"></mat-spinner>
+          <ng-container *ngIf="!adding">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Ajouter au panier
+          </ng-container>
+        </button>
+      </div>
+
+      <!-- Aller au panier -->
+      <a mat-stroked-button routerLink="/cart"
+         class="view-cart-btn"
+         *ngIf="auth.isCustomer()">
+        <mat-icon>shopping_cart</mat-icon> Voir le panier
+      </a>
+
+      <!-- Seller/Admin : bouton modifier -->
+      <a mat-stroked-button color="primary"
+         [routerLink]="['/products', product.id, 'edit']"
+         *ngIf="auth.isSeller() || auth.isAdmin()"
+         class="edit-btn">
+        <mat-icon>edit</mat-icon> Modifier ce produit
+      </a>
+
+      <!-- Non connecté -->
+      <div class="login-prompt" *ngIf="!auth.isLoggedIn()">
+        <mat-icon>info</mat-icon>
+        <a routerLink="/login">Connectez-vous</a> pour ajouter au panier
+      </div>
+
+      <!-- Infos livraison -->
+      <div class="delivery-info">
+        <div class="delivery-item">
+          <mat-icon>local_shipping</mat-icon>
+          <div>
+            <strong>Livraison en 24-48h</strong>
+            <small>Partout en Tunisie</small>
+          </div>
+        </div>
+        <div class="delivery-item">
+          <mat-icon>autorenew</mat-icon>
+          <div>
+            <strong>Retour facile</strong>
+            <small>Sous 7 jours</small>
+          </div>
+        </div>
+        <div class="delivery-item">
+          <mat-icon>security</mat-icon>
+          <div>
+            <strong>Paiement sécurisé</strong>
+            <small>Transaction protégée</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Description + Avis -->
+  <mat-tab-group class="detail-tabs" animationDuration="200ms">
+
+    <!-- Description -->
+    <mat-tab label="Description">
+      <div class="tab-content">
+        <p *ngIf="product.description">{{ product.description }}</p>
+        <p class="no-content" *ngIf="!product.description">
+          Aucune description disponible.
+        </p>
+      </div>
+    </mat-tab>
+
+    <!-- Avis -->
+    <mat-tab [label]="'Avis (' + reviews.length + ')'">
+      <div class="tab-content">
+
+        <!-- Résumé global -->
+        <div class="reviews-summary" *ngIf="reviews.length > 0">
+          <div class="avg-block">
+            <div class="big-score">{{ avgNote | number:'1.1-1' }}</div>
+            <app-rating-stars [value]="avgNote"></app-rating-stars>
+            <small>{{ reviews.length }} avis approuvés</small>
+          </div>
+          <div class="rating-bars">
+            <div class="rating-bar-row"
+                 *ngFor="let n of [5,4,3,2,1]">
+              <span class="bar-label">{{ n }}</span>
+              <mat-icon class="bar-star">star</mat-icon>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     [style.width.%]="reviews.length > 0
+                       ? (getStarCount(n) / reviews.length) * 100
+                       : 0">
+                </div>
+              </div>
+              <span class="bar-count">{{ getStarCount(n) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Formulaire avis pour CUSTOMER -->
+        <div class="review-form-section"
+             *ngIf="auth.isCustomer() && !alreadyReviewed">
+          <h4>
+            <mat-icon>rate_review</mat-icon>
+            Partagez votre expérience
+          </h4>
+          <p class="review-hint">
+            <mat-icon>info</mat-icon>
+            Vous devez avoir acheté ce produit pour laisser un avis.
+            Après une commande livrée, laissez votre avis ici.
+          </p>
+          <div class="note-select">
+            <span>Votre note :</span>
+            <app-rating-stars
+              [value]="selectedNote"
+              [interactive]="true"
+              (rated)="selectedNote = $event">
+            </app-rating-stars>
+            <span class="note-label"
+                  *ngIf="selectedNote > 0">
+              {{ noteLabels[selectedNote - 1] }}
+            </span>
+          </div>
+          <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+            <mat-form-field appearance="outline">
+              <mat-label>Votre commentaire</mat-label>
+              <mat-icon matPrefix>comment</mat-icon>
+              <textarea matInput formControlName="commentaire"
+                        rows="3"
+                        placeholder="Décrivez votre expérience...">
+              </textarea>
+              <mat-hint>Minimum 10 caractères</mat-hint>
+              <mat-error
+                *ngIf="reviewForm.get('commentaire')?.hasError('minlength')">
+                Minimum 10 caractères requis
+              </mat-error>
+            </mat-form-field>
+            <button mat-raised-button color="primary"
+                    type="submit"
+                    [disabled]="reviewForm.invalid ||
+                                selectedNote === 0 ||
+                                submittingRev"
+                    class="submit-review-btn">
+              <mat-spinner diameter="18"
+                           *ngIf="submittingRev">
+              </mat-spinner>
+              <ng-container *ngIf="!submittingRev">
+                <mat-icon>send</mat-icon>
+                Publier mon avis
+              </ng-container>
+            </button>
+          </form>
+        </div>
+
+        <!-- Déjà reviewé -->
+        <div class="already-reviewed"
+             *ngIf="auth.isCustomer() && alreadyReviewed">
+          <mat-icon>check_circle</mat-icon>
+          Vous avez déjà laissé un avis sur ce produit.
+        </div>
+
+        <!-- Non connecté -->
+        <div class="login-prompt"
+             *ngIf="!auth.isLoggedIn()">
+          <mat-icon>info</mat-icon>
+          <a routerLink="/login">Connectez-vous</a>
+          pour laisser un avis
+        </div>
+
+        <!-- Liste avis -->
+        <div class="reviews-list" *ngIf="reviews.length > 0">
+          <div class="review-item"
+               *ngFor="let rev of reviews">
+            <div class="rev-header">
+              <div class="rev-avatar">
+                {{ rev.customerNom?.charAt(0)?.toUpperCase() }}
+              </div>
+              <div class="rev-meta">
+                <strong>{{ rev.customerNom }}</strong>
+                <small>{{ rev.dateCreation | date:'dd/MM/yyyy' }}</small>
+              </div>
+              <app-rating-stars [value]="rev.note"
+                                class="rev-stars">
+              </app-rating-stars>
+            </div>
+            <p class="rev-text">{{ rev.commentaire }}</p>
+          </div>
+        </div>
+
+        <!-- Aucun avis -->
+        <div class="no-reviews" *ngIf="reviews.length === 0">
+          <mat-icon>rate_review</mat-icon>
+          <p>Aucun avis approuvé pour ce produit.</p>
+          <small>Soyez le premier à donner votre avis !</small>
+        </div>
+
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

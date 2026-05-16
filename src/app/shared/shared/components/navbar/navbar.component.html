@@ -1,0 +1,90 @@
+<mat-toolbar class="navbar">
+  <div class="nav-left">
+    <button mat-icon-button class="menu-btn" (click)="toggleMenu()">
+      <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+    </button>
+    <a routerLink="/" class="brand">
+      <mat-icon class="brand-icon">shopping_bag</mat-icon>
+      <span class="brand-name">ShopFlow</span>
+    </a>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">Accueil</a>
+    <a routerLink="/products" routerLinkActive="active">Catalogue</a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <div class="nav-actions">
+    <ng-container *ngIf="auth.isLoggedIn(); else guestActions">
+
+      <a mat-icon-button routerLink="/cart" *ngIf="auth.isCustomer()"
+         [matBadge]="cartService.cartCount() > 0 ? cartService.cartCount() : null"
+         matBadgeColor="accent" matBadgeSize="small">
+        <mat-icon>shopping_cart</mat-icon>
+      </a>
+
+      <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+        <mat-icon>account_circle</mat-icon>
+        <span class="user-name">{{ auth.currentUser()?.prenom }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" xPosition="after" yPosition="below">
+        <a mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon>
+          <span>Mon profil</span>
+        </a>
+        <a mat-menu-item routerLink="/orders" *ngIf="auth.isCustomer()">
+          <mat-icon>receipt_long</mat-icon>
+          <span>Mes commandes</span>
+        </a>
+        <a mat-menu-item routerLink="/dashboard/seller" *ngIf="auth.isSeller()">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard vendeur</span>
+        </a>
+        <a mat-menu-item routerLink="/dashboard/admin" *ngIf="auth.isAdmin()">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Dashboard admin</span>
+        </a>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="auth.logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Déconnexion</span>
+        </button>
+      </mat-menu>
+
+    </ng-container>
+    <ng-template #guestActions>
+      <a mat-button routerLink="/login">Connexion</a>
+      <a mat-raised-button color="primary" routerLink="/register">S'inscrire</a>
+    </ng-template>
+  </div>
+</mat-toolbar>
+
+<!-- Mobile Menu Overlay -->
+<div *ngIf="menuOpen()">
+  <div class="mobile-overlay" (click)="closeMenu()"></div>
+  <div class="mobile-menu">
+    <a routerLink="/" (click)="closeMenu()">
+      <mat-icon>home</mat-icon> Accueil
+    </a>
+    <a routerLink="/products" (click)="closeMenu()">
+      <mat-icon>storefront</mat-icon> Catalogue
+    </a>
+    <a routerLink="/cart" (click)="closeMenu()" *ngIf="auth.isCustomer()">
+      <mat-icon>shopping_cart</mat-icon> Panier
+    </a>
+    <a routerLink="/orders" (click)="closeMenu()" *ngIf="auth.isCustomer()">
+      <mat-icon>receipt_long</mat-icon> Mes commandes
+    </a>
+    <a routerLink="/login" (click)="closeMenu()" *ngIf="!auth.isLoggedIn()">
+      <mat-icon>login</mat-icon> Connexion
+    </a>
+    <a routerLink="/register" (click)="closeMenu()" *ngIf="!auth.isLoggedIn()">
+      <mat-icon>person_add</mat-icon> S'inscrire
+    </a>
+  </div>
+</div>

@@ -1,0 +1,371 @@
+<div class="admin-page container">
+
+  <div class="admin-header">
+    <div>
+      <h1 class="page-title">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Dashboard Admin
+      </h1>
+      <p class="subtitle">
+        {{ today | date:'dd/MM/yyyy' }} —
+        Bonjour, {{ auth.currentUser?.prenom }} 👋
+      </p>
+    </div>
+    <div class="header-actions">
+      <a mat-stroked-button routerLink="/admin/users">
+        <mat-icon>group</mat-icon> Utilisateurs
+      </a>
+      <a mat-stroked-button routerLink="/admin/categories">
+        <mat-icon>category</mat-icon> Catégories
+      </a>
+      <a mat-raised-button color="primary" routerLink="/orders">
+        <mat-icon>receipt_long</mat-icon> Commandes
+      </a>
+    </div>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="56"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card" *ngFor="let s of statCards">
+        <div class="kpi-icon"
+             [style.background]="s.bg"
+             [style.color]="s.color">
+          <mat-icon>{{ s.icon }}</mat-icon>
+        </div>
+        <div class="kpi-right">
+          <div class="kpi-value" [style.color]="s.color">
+            {{ s.value }}
+          </div>
+          <div class="kpi-label">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertes -->
+    <div class="alerts-row">
+      <div class="alert-card warning"
+           *ngIf="lowStockProducts.length > 0">
+        <mat-icon>warning</mat-icon>
+        <span>
+          <strong>{{ lowStockProducts.length }} produit(s)</strong>
+          avec stock critique (≤ 5 unités)
+        </span>
+      </div>
+      <div class="alert-card info"
+           *ngIf="pendingReviews.length > 0">
+        <mat-icon>rate_review</mat-icon>
+        <span>
+          <strong>{{ pendingReviews.length }} avis</strong>
+          en attente de modération
+        </span>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row-2">
+      <div class="chart-card span-2">
+        <div class="chart-header">
+          <div>
+            <h3>Évolution du CA mensuel</h3>
+            <small>Année {{ currentYear }}</small>
+          </div>
+          <div class="chart-badge revenue">
+            <mat-icon>show_chart</mat-icon>
+          </div>
+        </div>
+        <!-- ✅ id= au lieu de # pour que document.getElementById fonctionne -->
+        <div class="chart-body tall">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Statut des commandes</h3>
+            <small>{{ orders.length }} au total</small>
+          </div>
+          <div class="chart-badge orders">
+            <mat-icon>donut_large</mat-icon>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="ordersChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row-2">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Stock — Top produits</h3>
+            <small>Rouge = stock critique</small>
+          </div>
+          <div class="chart-badge products">
+            <mat-icon>inventory_2</mat-icon>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="categoriesChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Distribution des avis</h3>
+            <small>
+              Note moy. : ⭐ {{ getAvgReviewNote() }}
+              ({{ allReviews.length }} avis)
+            </small>
+          </div>
+          <div class="chart-badge reviews">
+            <mat-icon>star</mat-icon>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="reviewsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Utilisateurs breakdown -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Utilisateurs</h3>
+            <small>{{ users.length }} inscrits</small>
+          </div>
+          <div class="chart-badge users">
+            <mat-icon>group</mat-icon>
+          </div>
+        </div>
+        <div class="users-breakdown">
+          <div class="breakdown-item"
+               *ngFor="let role of ['ADMIN','SELLER','CUSTOMER']">
+            <div class="bd-icon"
+                 [style.background]="getRoleColor(role) + '20'"
+                 [style.color]="getRoleColor(role)">
+              <mat-icon>{{ getRoleIcon(role) }}</mat-icon>
+            </div>
+            <div class="bd-info">
+              <span class="bd-role">{{ role }}</span>
+              <span class="bd-count"
+                    [style.color]="getRoleColor(role)">
+                {{ getUsersByRole(role) }}
+              </span>
+            </div>
+            <div class="bd-bar">
+              <div class="bd-fill"
+                   [style.background]="getRoleColor(role)"
+                   [style.width.%]="users.length > 0
+                     ? (getUsersByRole(role) / users.length * 100) : 0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Produits -->
+    <div class="section"
+         *ngIf="stats?.topProduits?.length > 0">
+      <div class="section-header">
+        <h2><mat-icon>trending_up</mat-icon> Top Produits</h2>
+      </div>
+      <div class="data-table">
+        <div class="dt-header">
+          <span>#</span><span>Produit</span>
+          <span>Prix</span><span>Stock</span><span>Statut</span>
+        </div>
+        <div class="dt-row"
+             *ngFor="let p of stats.topProduits; let i = index">
+          <span class="rank">{{ i + 1 }}</span>
+          <span class="prod-name">{{ p.nom }}</span>
+          <span class="price-cell">
+            {{ p.prix | number:'1.0-0' }} TND
+          </span>
+          <span class="stock-cell"
+                [class.critical]="p.stock <= 5"
+                [class.low]="p.stock > 5 && p.stock <= 20"
+                [class.ok]="p.stock > 20">
+            {{ p.stock }}
+          </span>
+          <span>
+            <span class="mini-badge"
+                  [class.active]="p.actif"
+                  [class.inactive]="!p.actif">
+              {{ p.actif ? 'Actif' : 'Inactif' }}
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commandes récentes -->
+    <div class="section">
+      <div class="section-header">
+        <h2><mat-icon>receipt_long</mat-icon> Commandes récentes</h2>
+        <a mat-button color="primary" routerLink="/orders">
+          Tout voir <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="recentOrders" class="mat-table">
+          <ng-container matColumnDef="numero">
+            <th mat-header-cell *matHeaderCellDef>N°</th>
+            <td mat-cell *matCellDef="let o">
+              <code class="order-code">{{ o.numeroCommande }}</code>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="customer">
+            <th mat-header-cell *matHeaderCellDef>Client</th>
+            <td mat-cell *matCellDef="let o">
+              <div class="customer-cell">
+                <div class="mini-av">
+                  {{ o.customerNom?.charAt(0)?.toUpperCase() }}
+                </div>
+                {{ o.customerNom }}
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Total</th>
+            <td mat-cell *matCellDef="let o">
+              <strong class="price-strong">
+                {{ o.totalTTC | number:'1.0-0' }} TND
+              </strong>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="statut">
+            <th mat-header-cell *matHeaderCellDef>Statut</th>
+            <td mat-cell *matCellDef="let o">
+              <span class="status-badge"
+                    [ngClass]="'status-' + o.statut.toLowerCase()">
+                {{ statusLabel(o.statut) }}
+              </span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let o">
+              {{ o.dateCommande | date:'dd/MM/yyyy' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Modifier statut</th>
+            <td mat-cell *matCellDef="let o">
+              <mat-select
+                [(ngModel)]="o.statut"
+                (ngModelChange)="updateOrderStatus(o.id, $event)"
+                class="status-select"
+                *ngIf="o.statut !== 'CANCELLED'">
+                <mat-option value="PENDING">En attente</mat-option>
+                <mat-option value="PAID">Payée</mat-option>
+                <mat-option value="PROCESSING">En traitement</mat-option>
+                <mat-option value="SHIPPED">Expédiée</mat-option>
+                <mat-option value="DELIVERED">Livrée</mat-option>
+                <mat-option value="CANCELLED">Annulée</mat-option>
+              </mat-select>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let r; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modération avis -->
+    <div class="section" *ngIf="pendingReviews.length > 0">
+      <div class="section-header">
+        <h2>
+          <mat-icon>rate_review</mat-icon>
+          Avis en attente
+          <span class="count-badge">{{ pendingReviews.length }}</span>
+        </h2>
+      </div>
+      <div class="reviews-mod-list">
+        <div class="rev-mod-card" *ngFor="let rev of pendingReviews">
+          <div class="rev-avatar">
+            {{ rev.customerNom?.charAt(0)?.toUpperCase() }}
+          </div>
+          <div class="rev-mod-body">
+            <div class="rev-mod-header">
+              <strong>{{ rev.customerNom }}</strong>
+              <app-rating-stars [value]="rev.note"></app-rating-stars>
+              <small>{{ rev.dateCreation | date:'dd/MM/yyyy' }}</small>
+            </div>
+            <div class="rev-product-link">
+              <mat-icon>shopping_bag</mat-icon> {{ rev.productNom }}
+            </div>
+            <p class="rev-comment">{{ rev.commentaire }}</p>
+          </div>
+          <div class="rev-mod-actions">
+            <button mat-raised-button color="primary"
+                    (click)="approveReview(rev.id)"
+                    class="approve-btn">
+              <mat-icon>check</mat-icon> Approuver
+            </button>
+            <button mat-stroked-button color="warn"
+                    (click)="deleteReview(rev.id)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gestion utilisateurs rapide -->
+    <div class="section">
+      <div class="section-header">
+        <h2><mat-icon>group</mat-icon> Utilisateurs récents</h2>
+        <a mat-button color="primary" routerLink="/admin/users">
+          Gérer <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+      <div class="users-table">
+        <div class="ut-header">
+          <span>Utilisateur</span><span>Email</span>
+          <span>Rôle</span><span>Statut</span><span>Action</span>
+        </div>
+        <div class="ut-row" *ngFor="let u of users.slice(0,8)">
+          <div class="ut-user">
+            <div class="ut-av"
+                 [style.background]="getRoleColor(u.role) + '20'"
+                 [style.color]="getRoleColor(u.role)">
+              {{ u.prenom?.charAt(0)?.toUpperCase() }}
+            </div>
+            <div class="ut-name">{{ u.prenom }} {{ u.nom }}</div>
+          </div>
+          <span class="ut-email">{{ u.email }}</span>
+          <span class="role-chip"
+                [ngClass]="'role-' + u.role.toLowerCase()">
+            <mat-icon>{{ getRoleIcon(u.role) }}</mat-icon>
+            {{ u.role }}
+          </span>
+          <span>
+            <span class="status-dot"
+                  [class.active]="u.actif"
+                  [class.inactive]="!u.actif">
+            </span>
+            {{ u.actif ? 'Actif' : 'Inactif' }}
+          </span>
+          <button mat-stroked-button
+                  [color]="u.actif ? 'warn' : 'primary'"
+                  (click)="toggleUserActive(u)"
+                  class="toggle-btn">
+            {{ u.actif ? 'Désactiver' : 'Activer' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

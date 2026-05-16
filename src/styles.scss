@@ -1,1 +1,184 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// ── Palette personnalisée ──────────────────────────────────
+$primary-palette: mat.define-palette(mat.$indigo-palette, 600, 300, 900);
+$accent-palette:  mat.define-palette(mat.$pink-palette,   A200, A100, A400);
+$warn-palette:    mat.define-palette(mat.$red-palette);
+
+$shopflow-theme: mat.define-light-theme((
+  color: (
+    primary: $primary-palette,
+    accent:  $accent-palette,
+    warn:    $warn-palette,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: "'Inter', sans-serif",
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($shopflow-theme);
+
+// ── Google Fonts ───────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+// ── Variables CSS ──────────────────────────────────────────
+:root {
+  --primary:       #3949ab;
+  --primary-light: #6f74dd;
+  --primary-dark:  #00227b;
+  --accent:        #f50057;
+  --bg:            #f5f6fa;
+  --bg2:           #eef0f8;
+  --surface:       #ffffff;
+  --surface2:      #f8f9ff;
+  --navbar-bg:     #ffffff;
+  --navbar-shadow: 0 1px 8px rgba(0,0,0,.08);
+  --text-primary:  #1a1a2e;
+  --text-secondary:#64748b;
+  --border:        #e2e8f0;
+  --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:     0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,.12);
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     20px;
+  --transition:    all .2s ease;
+}
+
+body.dark-theme {
+  --bg:            #0f1117;
+  --bg2:           #1a1d27;
+  --surface:       #1e2130;
+  --surface2:      #252840;
+  --navbar-bg:     #1e2130;
+  --navbar-shadow: 0 1px 8px rgba(0,0,0,.4);
+  --text-primary:  #e8eaf6;
+  --text-secondary:#9fa8da;
+  --border:        #2f3345;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+// ── Reset & Base ───────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cdk-overlay-container,
+.cdk-global-overlay-wrapper {
+  position: fixed !important;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3000;
+  pointer-events: none;
+}
+
+.cdk-overlay-container .cdk-overlay-pane,
+.cdk-global-overlay-wrapper .cdk-overlay-pane {
+  position: fixed !important;
+  pointer-events: auto;
+}
+
+// ── Scrollbar ──────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+// ── Utilities ──────────────────────────────────────────────
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.page-title {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: var(--transition);
+  &:hover { box-shadow: var(--shadow-md); }
+}
+
+// ── Material overrides ─────────────────────────────────────
+.mat-mdc-card {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  border-radius: 50px !important;
+  padding: 0 1.5rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .03em !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// ── Badge statut commande ──────────────────────────────────
+.badge {
+  display: inline-block;
+  padding: .25rem .75rem;
+  border-radius: 50px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  &.badge-pending    { background:#fff3cd; color:#856404; }
+  &.badge-paid       { background:#d1ecf1; color:#0c5460; }
+  &.badge-processing { background:#cce5ff; color:#004085; }
+  &.badge-shipped    { background:#d4edda; color:#155724; }
+  &.badge-delivered  { background:#d4edda; color:#155724; }
+  &.badge-cancelled  { background:#f8d7da; color:#721c24; }
+}
+
+// ── Responsive grid ────────────────────────────────────────
+.products-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+  }
+  @media (max-width: 380px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Animations ─────────────────────────────────────────────
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp .4s ease forwards; }
+
+// ── Skeleton loader ────────────────────────────────────────
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

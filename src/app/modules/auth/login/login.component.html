@@ -1,0 +1,93 @@
+<div class="auth-page">
+  <!-- Gauche -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <mat-icon>shopping_bag</mat-icon>
+      <h1>ShopFlow</h1>
+      <p>La marketplace tunisienne moderne</p>
+    </div>
+    <div class="auth-features">
+      <div class="feature-item" *ngFor="let f of features">
+        <div class="feature-icon">
+          <mat-icon>{{ f.icon }}</mat-icon>
+        </div>
+        <span>{{ f.text }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Droite -->
+  <div class="auth-right">
+    <mat-card class="auth-card">
+      <div class="auth-header">
+        <div class="logo-sm-wrap">
+          <mat-icon>shopping_bag</mat-icon>
+        </div>
+        <h2>Connexion</h2>
+        <p>Bienvenue ! Connectez-vous à votre compte</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput formControlName="email"
+                 type="email" placeholder="votre@email.com">
+          <mat-error *ngIf="form.get('email')?.hasError('required')">
+            Email requis
+          </mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">
+            Format invalide
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput formControlName="password"
+                 [type]="showPwd ? 'text' : 'password'">
+          <button mat-icon-button matSuffix type="button"
+                  (click)="showPwd = !showPwd">
+            <mat-icon>{{ showPwd ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="form.get('password')?.hasError('required')">
+            Mot de passe requis
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="form.invalid || loading" class="submit-btn">
+          <mat-spinner diameter="22" *ngIf="loading"></mat-spinner>
+          <ng-container *ngIf="!loading">
+            <mat-icon>login</mat-icon>
+            <span>Se connecter</span>
+          </ng-container>
+        </button>
+      </form>
+
+      <!-- Test accounts -->
+      <div class="test-section">
+        <div class="test-label">
+          <mat-icon>science</mat-icon>
+          <span>Connexion rapide (test)</span>
+        </div>
+        <div class="test-grid">
+          <button class="test-card"
+                  *ngFor="let acc of testAccounts"
+                  [class.selected]="form.get('email')?.value === acc.email"
+                  (click)="fillAccount(acc)" type="button">
+            <div class="test-icon">
+              <mat-icon>{{ acc.icon }}</mat-icon>
+            </div>
+            <span>{{ acc.role }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </div>
+    </mat-card>
+  </div>
+</div>

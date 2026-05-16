@@ -1,0 +1,237 @@
+﻿<header class="navbar-wrapper">
+  <nav class="navbar container">
+    <!-- Logo -->
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <mat-icon class="brand-icon">shopping_bag</mat-icon>
+      <span class="brand-name">ShopFlow</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="nav-center">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Accueil
+      </a>
+      <a routerLink="/products" routerLinkActive="active" class="nav-link">
+        Catalogue
+      </a>
+    </div>
+
+    <span class="nav-spacer"></span>
+
+    <!-- Right actions -->
+    <div class="nav-right">
+      <!-- Theme toggle -->
+      <button
+        mat-icon-button
+        (click)="theme.toggle()"
+        class="icon-btn"
+        [matTooltip]="theme.isDark ? 'Mode clair' : 'Mode sombre'"
+      >
+        <mat-icon>{{ theme.isDark ? "light_mode" : "dark_mode" }}</mat-icon>
+      </button>
+
+      <ng-container *ngIf="auth.isLoggedIn(); else guestActions">
+        <!-- Cart -->
+        <a
+          mat-icon-button
+          routerLink="/cart"
+          class="icon-btn"
+          *ngIf="auth.isCustomer()"
+          [matBadge]="cartCount > 0 ? cartCount : null"
+          matBadgeColor="accent"
+          matBadgeSize="small"
+        >
+          <mat-icon>shopping_cart</mat-icon>
+        </a>
+
+        <!-- User chip -->
+        <button class="user-chip" [matMenuTriggerFor]="userMenu">
+          <div class="user-avatar">{{ userInitial }}</div>
+          <span class="user-name">{{ userName }}</span>
+          <mat-icon class="chevron">expand_more</mat-icon>
+        </button>
+
+        <mat-menu
+          #userMenu="matMenu"
+          xPosition="before"
+          yPosition="below"
+          class="user-dropdown-panel"
+        >
+          <!-- Header -->
+          <div class="menu-header" (click)="$event.stopPropagation()">
+            <div class="menu-avatar-lg">{{ userInitial }}</div>
+            <div class="menu-user-info">
+              <strong>{{ userName }}</strong>
+              <small>{{ userEmail }}</small>
+              <span class="role-chip">{{ userRole }}</span>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+
+          <a mat-menu-item routerLink="/profile">
+            <mat-icon>person_outline</mat-icon>
+            <span>Mon profil</span>
+          </a>
+
+          <ng-container *ngIf="auth.isCustomer()">
+            <a mat-menu-item routerLink="/orders">
+              <mat-icon>receipt_long</mat-icon>
+              <span>Mes commandes</span>
+            </a>
+            <a mat-menu-item routerLink="/cart">
+              <mat-icon>shopping_cart</mat-icon>
+              <span>Mon panier</span>
+            </a>
+          </ng-container>
+
+          <!-- Dans le menu seller -->
+          <ng-container *ngIf="auth.isSeller()">
+            <mat-divider></mat-divider>
+            <a mat-menu-item routerLink="/dashboard/seller">
+              <mat-icon>dashboard</mat-icon>
+              <span>Mon dashboard</span>
+            </a>
+            <a mat-menu-item routerLink="/products/new">
+              <mat-icon>add_box</mat-icon>
+              <span>Ajouter un produit</span>
+            </a>
+            <a mat-menu-item routerLink="/orders">
+              <mat-icon>receipt_long</mat-icon>
+              <span>Commandes reçues</span>
+            </a>
+          </ng-container>
+
+          <!-- Dans le menu utilisateur admin -->
+          <ng-container *ngIf="auth.isAdmin()">
+            <mat-divider></mat-divider>
+            <a mat-menu-item routerLink="/dashboard/admin">
+              <mat-icon>dashboard</mat-icon>
+              <span>Dashboard admin</span>
+            </a>
+            <a mat-menu-item routerLink="/orders">
+              <mat-icon>receipt_long</mat-icon>
+              <span>Toutes les commandes</span>
+            </a>
+            <a mat-menu-item routerLink="/admin/users">
+              <mat-icon>group</mat-icon>
+              <span>Utilisateurs</span>
+            </a>
+            <a mat-menu-item routerLink="/admin/categories">
+              <mat-icon>category</mat-icon>
+              <span>Catégories</span>
+            </a>
+          </ng-container>
+
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="auth.logout()" class="logout-item">
+            <mat-icon>logout</mat-icon>
+            <span>Déconnexion</span>
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <!-- Guest -->
+      <ng-template #guestActions>
+        <a mat-button routerLink="/login" class="login-btn">Connexion</a>
+        <a
+          mat-raised-button
+          color="primary"
+          routerLink="/register"
+          class="register-btn"
+        >
+          S'inscrire
+        </a>
+      </ng-template>
+
+      <!-- Burger -->
+      <button mat-icon-button class="burger-btn" (click)="toggle()">
+        <mat-icon>{{ menuOpen ? "close" : "menu" }}</mat-icon>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile drawer -->
+<div class="mobile-backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
+<aside class="mobile-drawer" *ngIf="menuOpen">
+  <div class="drawer-header">
+    <div class="drawer-user" *ngIf="auth.isLoggedIn(); else drawerLogo">
+      <div class="drawer-avatar">{{ userInitial }}</div>
+      <div>
+        <strong>{{ userName }}</strong>
+        <small>{{ userRole }}</small>
+      </div>
+    </div>
+    <ng-template #drawerLogo>
+      <div class="drawer-logo">
+        <mat-icon>shopping_bag</mat-icon>
+        <span>ShopFlow</span>
+      </div>
+    </ng-template>
+  </div>
+
+  <nav class="drawer-nav">
+    <a class="drawer-link" routerLink="/" (click)="closeMenu()">
+      <mat-icon>home</mat-icon> Accueil
+    </a>
+    <a class="drawer-link" routerLink="/products" (click)="closeMenu()">
+      <mat-icon>storefront</mat-icon> Catalogue
+    </a>
+    <ng-container *ngIf="auth.isCustomer()">
+      <a class="drawer-link" routerLink="/cart" (click)="closeMenu()">
+        <mat-icon>shopping_cart</mat-icon> Mon panier
+      </a>
+      <a class="drawer-link" routerLink="/orders" (click)="closeMenu()">
+        <mat-icon>receipt_long</mat-icon> Mes commandes
+      </a>
+      <a class="drawer-link" routerLink="/profile" (click)="closeMenu()">
+        <mat-icon>person</mat-icon> Mon profil
+      </a>
+    </ng-container>
+    <a
+      class="drawer-link"
+      routerLink="/dashboard/seller"
+      (click)="closeMenu()"
+      *ngIf="auth.isSeller()"
+    >
+      <mat-icon>dashboard</mat-icon> Dashboard vendeur
+    </a>
+    <a
+      class="drawer-link"
+      routerLink="/dashboard/admin"
+      (click)="closeMenu()"
+      *ngIf="auth.isAdmin()"
+    >
+      <mat-icon>admin_panel_settings</mat-icon> Dashboard admin
+    </a>
+  </nav>
+
+  <div class="drawer-footer">
+    <button class="drawer-link theme-toggle" (click)="theme.toggle()">
+      <mat-icon>{{ theme.isDark ? "light_mode" : "dark_mode" }}</mat-icon>
+      {{ theme.isDark ? "Mode clair" : "Mode sombre" }}
+    </button>
+    <ng-container *ngIf="auth.isLoggedIn(); else drawerGuest">
+      <button class="drawer-link logout" (click)="auth.logout(); closeMenu()">
+        <mat-icon>logout</mat-icon> Déconnexion
+      </button>
+    </ng-container>
+    <ng-template #drawerGuest>
+      <a class="drawer-link" routerLink="/login" (click)="closeMenu()">
+        <mat-icon>login</mat-icon> Connexion
+      </a>
+      <a
+        class="drawer-link primary-link"
+        routerLink="/register"
+        (click)="closeMenu()"
+      >
+        <mat-icon>person_add</mat-icon> S'inscrire
+      </a>
+    </ng-template>
+  </div>
+</aside>
